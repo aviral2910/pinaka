@@ -14,7 +14,7 @@ const TOP_STATS = [
     label: "MSMEs Registered",
     sublabel: "On Udyam Portal",
     icon: Building2,
-    color: "from-blue-500 to-cyan-400"
+    color: "from-[#0D3B36] to-[#1B6B62]"
   },
   {
     id: 2,
@@ -23,7 +23,7 @@ const TOP_STATS = [
     label: "Credit Facilitated",
     sublabel: "Since 2020",
     icon: TrendingUp,
-    color: "from-emerald-500 to-teal-400"
+    color: "from-[#0D3B36] to-[#C9A227]"
   },
   {
     id: 3,
@@ -32,7 +32,7 @@ const TOP_STATS = [
     label: "Digital Process",
     sublabel: "Paperless & Transparent",
     icon: ShieldCheck,
-    color: "from-purple-500 to-pink-400"
+    color: "from-[#0D3B36] to-[#1B6B62]"
   },
   {
     id: 4,
@@ -41,7 +41,7 @@ const TOP_STATS = [
     label: "Startups Recognized",
     sublabel: "By DPIIT",
     icon: Users,
-    color: "from-orange-500 to-amber-400"
+    color: "from-[#0D3B36] to-[#C9A227]"
   }
 ];
 
@@ -98,9 +98,7 @@ export default function GovImpact() {
   };
 
   return (
-    <section id="gov-impact" className="py-24 bg-[#05080f] relative overflow-hidden">
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
-      
+    <section id="gov-impact" className="py-24 bg-[#F3F4F0] relative overflow-hidden border-t border-[#0D3B36]/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Title Section */}
@@ -109,7 +107,7 @@ export default function GovImpact() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-semibold mb-6 uppercase tracking-wider"
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0D3B36]/8 border border-[#0D3B36]/15 text-[#0D3B36] text-sm font-semibold mb-6 uppercase tracking-wider"
           >
             Gov Impact
           </motion.div>
@@ -118,16 +116,16 @@ export default function GovImpact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-4xl sm:text-5xl font-black text-white mb-6"
+            className="text-4xl sm:text-5xl font-black text-[#0F1F1C] mb-6"
           >
-            Driving MSME Success Across India
+            Driving MSME Success <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0D3B36] via-[#14534C] to-[#C9A227]">Across India</span>
           </motion.h2>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="text-xl text-gray-400"
+            className="text-xl text-slate-600"
           >
             4.77 crore MSMEs registered on the Udyam portal, transforming India's economic landscape.
           </motion.p>
@@ -142,23 +140,22 @@ export default function GovImpact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="bg-[#0B1120] p-8 rounded-3xl border border-white/5 hover:border-white/10 transition-colors group relative overflow-hidden"
+              className="bg-white p-8 rounded-3xl border border-[#0D3B36]/10 hover:border-[#C9A227]/50 shadow-xs hover:shadow-md transition-all group relative overflow-hidden"
             >
-              <div className={`absolute inset-0 bg-gradient-to-br ${stat.color} opacity-0 group-hover:opacity-5 transition-opacity duration-500`}></div>
               <div className="relative z-10">
-                <div className="bg-[#111827] w-14 h-14 rounded-2xl flex items-center justify-center mb-6 border border-white/5">
-                  <stat.icon className="h-6 w-6 text-gray-300" />
+                <div className="bg-[#0D3B36] w-14 h-14 rounded-2xl flex items-center justify-center mb-6 shadow-sm">
+                  <stat.icon className="h-6 w-6 text-[#E6C75A]" />
                 </div>
                 <div className="mb-2">
                   <span className={`text-4xl sm:text-5xl font-black bg-clip-text text-transparent bg-gradient-to-r ${stat.color}`}>
                     {stat.value}
                   </span>
-                  <span className="text-xl font-bold text-gray-300 ml-1">
+                  <span className="text-xl font-bold text-slate-700 ml-1">
                     {stat.unit}
                   </span>
                 </div>
-                <h3 className="text-lg font-bold text-white mb-1">{stat.label}</h3>
-                <p className="text-gray-500 text-sm">{stat.sublabel}</p>
+                <h3 className="text-lg font-bold text-[#0F1F1C] mb-1">{stat.label}</h3>
+                <p className="text-slate-500 text-sm">{stat.sublabel}</p>
               </div>
             </motion.div>
           ))}
@@ -171,19 +168,19 @@ export default function GovImpact() {
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="bg-[#111827] rounded-3xl p-6 border border-white/5 relative flex flex-col h-[600px]"
+            className="bg-white rounded-3xl p-6 border border-[#0D3B36]/12 shadow-sm relative flex flex-col h-[600px]"
           >
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-2 h-2 rounded-full bg-[#ff5722]"></div>
-              <h3 className="text-xl font-bold text-white">Pan-India Presence</h3>
+              <div className="w-2.5 h-2.5 rounded-full bg-[#C9A227]"></div>
+              <h3 className="text-xl font-bold text-[#0F1F1C]">Pan-India Presence</h3>
             </div>
 
             <div className="flex-1 relative w-full h-full flex items-center justify-center">
               <ComposableMap
                 projection="geoMercator"
                 projectionConfig={{
-                  scale: 850,
-                  center: [82.8, 22.5]
+                  scale: 1000,
+                  center: [82.8, 22.0]
                 }}
                 className="w-full h-full focus:outline-none"
               >
@@ -195,26 +192,7 @@ export default function GovImpact() {
                         geography={geo}
                         onMouseEnter={() => handleMouseEnter(geo)}
                         onMouseLeave={handleMouseLeave}
-                        className="focus:outline-none cursor-pointer transition-colors duration-300"
-                        // @ts-ignore
-                        style={({
-                          default: {
-                            fill: "#2c1c17",
-                            stroke: "#ff5722",
-                            strokeWidth: 0.5,
-                            outline: "none"
-                          },
-                          hover: {
-                            fill: "#ff5722",
-                            stroke: "#ffffff",
-                            strokeWidth: 1,
-                            outline: "none"
-                          },
-                          pressed: {
-                            fill: "#e64a19",
-                            outline: "none"
-                          }
-                        }) as any}
+                        className="fill-[#E4EFEA] stroke-[#0D3B36] stroke-[0.8] hover:fill-[#0D3B36] hover:stroke-[#C9A227] active:fill-[#14534C] focus:outline-none cursor-pointer transition-colors duration-200"
                       />
                     ))
                   }
@@ -223,23 +201,23 @@ export default function GovImpact() {
               
               {/* Tooltip */}
               {tooltipContent && (
-                <div className="absolute top-4 left-4 bg-[#1a1f2e] border border-white/10 rounded-xl p-4 shadow-2xl pointer-events-none z-10 min-w-[160px]">
+                <div className="absolute top-4 left-4 bg-[#0D3B36] border border-[#C9A227]/40 rounded-xl p-4 shadow-xl pointer-events-none z-10 min-w-[160px]">
                   <h4 className="text-white font-bold text-lg mb-1">{tooltipContent}</h4>
-                  <p className="text-[#ff5722] text-sm">City: {tooltipCity}</p>
-                  <p className="text-gray-400 text-sm">MSMEs: {tooltipMSMEs}</p>
+                  <p className="text-[#E6C75A] text-sm font-medium">City: {tooltipCity}</p>
+                  <p className="text-emerald-100/80 text-sm">MSMEs: {tooltipMSMEs}</p>
                 </div>
               )}
             </div>
 
             {/* Bottom Info Cards */}
             <div className="grid grid-cols-2 gap-4 mt-4">
-              <div className="bg-[#1a1f2e] p-4 rounded-2xl border border-white/5">
-                <p className="text-gray-400 text-sm mb-1">Active States</p>
-                <p className="text-[#ff5722] text-xl font-black">28/36</p>
+              <div className="bg-[#FAFAF8] p-4 rounded-2xl border border-[#0D3B36]/10">
+                <p className="text-slate-500 text-sm mb-1">Active States</p>
+                <p className="text-[#0D3B36] text-xl font-black">28/36</p>
               </div>
-              <div className="bg-[#1a1f2e] p-4 rounded-2xl border border-white/5">
-                <p className="text-gray-400 text-sm mb-1">Top Region</p>
-                <p className="text-[#ff5722] text-xl font-black">West India</p>
+              <div className="bg-[#FAFAF8] p-4 rounded-2xl border border-[#0D3B36]/10">
+                <p className="text-slate-500 text-sm mb-1">Top Region</p>
+                <p className="text-[#0D3B36] text-xl font-black">West India</p>
               </div>
             </div>
           </motion.div>
@@ -252,29 +230,29 @@ export default function GovImpact() {
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="bg-[#111827] rounded-3xl p-6 sm:p-8 border border-white/5 flex-1"
+              className="bg-white rounded-3xl p-6 sm:p-8 border border-[#0D3B36]/12 shadow-sm flex-1"
             >
               <div className="flex items-center gap-2 mb-8">
-                <svg className="w-5 h-5 text-[#ff5722]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-5 h-5 text-[#C9A227]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                 </svg>
-                <h3 className="text-xl font-bold text-white">Top MSME States</h3>
+                <h3 className="text-xl font-bold text-[#0F1F1C]">Top MSME States</h3>
               </div>
 
               <div className="space-y-6">
                 {TOP_STATES.map((state, index) => (
                   <div key={index}>
                     <div className="flex justify-between text-sm mb-2">
-                      <span className="text-gray-300 font-medium">{state.name}</span>
-                      <span className="text-[#ff5722] font-bold">{state.value}</span>
+                      <span className="text-slate-700 font-semibold">{state.name}</span>
+                      <span className="text-[#0D3B36] font-bold">{state.value}</span>
                     </div>
-                    <div className="h-2 w-full bg-[#1a1f2e] rounded-full overflow-hidden">
+                    <div className="h-2.5 w-full bg-[#E4EFEA] rounded-full overflow-hidden">
                       <motion.div 
                         initial={{ width: 0 }}
                         whileInView={{ width: `${state.percentage}%` }}
                         viewport={{ once: true }}
                         transition={{ duration: 1, delay: 0.2 }}
-                        className="h-full bg-gradient-to-r from-[#ff5722] to-[#ff8a65] rounded-full"
+                        className="h-full bg-gradient-to-r from-[#0D3B36] via-[#14534C] to-[#C9A227] rounded-full"
                       ></motion.div>
                     </div>
                   </div>
@@ -288,13 +266,13 @@ export default function GovImpact() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
-              className="bg-[#111827] rounded-3xl p-6 sm:p-8 border border-white/5 flex-1"
+              className="bg-white rounded-3xl p-6 sm:p-8 border border-[#0D3B36]/12 shadow-sm flex-1"
             >
               <div className="flex items-center gap-2 mb-8">
-                <svg className="w-5 h-5 text-[#ff5722]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-5 h-5 text-[#C9A227]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
                 </svg>
-                <h3 className="text-xl font-bold text-white">Sector Distribution</h3>
+                <h3 className="text-xl font-bold text-[#0F1F1C]">Sector Distribution</h3>
               </div>
 
               <div className="grid grid-cols-3 gap-4">
@@ -304,7 +282,7 @@ export default function GovImpact() {
                       {/* Background circle */}
                       <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
                         <path
-                          className="text-[#1a1f2e]"
+                          className="text-[#E4EFEA]"
                           strokeWidth="3"
                           stroke="currentColor"
                           fill="none"
@@ -312,7 +290,7 @@ export default function GovImpact() {
                         />
                         {/* Progress circle */}
                         <motion.path
-                          className="text-[#ff5722]"
+                          className="text-[#0D3B36]"
                           strokeWidth="3"
                           strokeDasharray="100, 100"
                           strokeLinecap="round"
@@ -326,10 +304,10 @@ export default function GovImpact() {
                         />
                       </svg>
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="text-white font-bold">{sector.percentage}%</span>
+                        <span className="text-[#0F1F1C] font-bold">{sector.percentage}%</span>
                       </div>
                     </div>
-                    <span className="text-gray-400 text-xs sm:text-sm font-medium">{sector.name}</span>
+                    <span className="text-slate-600 text-xs sm:text-sm font-semibold">{sector.name}</span>
                   </div>
                 ))}
               </div>
@@ -340,14 +318,14 @@ export default function GovImpact() {
         
         {/* Marquee Banner */}
         <div className="mt-12 overflow-hidden flex whitespace-nowrap relative">
-          <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-[#080D18] to-transparent z-10"></div>
-          <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[#080D18] to-transparent z-10"></div>
+          <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-[#F3F4F0] to-transparent z-10"></div>
+          <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[#F3F4F0] to-transparent z-10"></div>
           
           <div className="flex animate-marquee gap-6 py-2">
             {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, index) => (
               <div 
                 key={index} 
-                className="inline-flex items-center px-6 py-3 bg-[#111827] border border-white/5 rounded-full text-gray-300 text-sm sm:text-base font-medium shadow-sm hover:border-[#ff5722]/50 transition-colors"
+                className="inline-flex items-center px-6 py-3 bg-white border border-[#0D3B36]/15 rounded-full text-[#0D3B36] text-sm sm:text-base font-semibold shadow-xs hover:border-[#C9A227] transition-colors"
               >
                 {item}
               </div>

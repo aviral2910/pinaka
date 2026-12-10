@@ -1,0 +1,11 @@
+{
+  "parameters": {
+    "site_theme": {
+      "defaultValue": {
+        "value": "light"
+      },
+      "description": "Controls the active Pinaka Advisory website theme. Supported values: 'light' (Ivory White, Deep Emerald & Gold) or 'dark' (Obsidian Black & Metallic Gold).",
+      "valueType": "STRING"
+    }
+  }
+}

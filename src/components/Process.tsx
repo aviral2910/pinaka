@@ -28,16 +28,16 @@ const steps = [
 
 export default function Process() {
   return (
-    <section id="process" className="scroll-mt-24 py-24 bg-[#080D18] border-t border-white/5 relative">
+    <section id="process" className="scroll-mt-24 py-24 bg-[#FAFAF8] border-t border-[#0D3B36]/10 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-4xl sm:text-5xl font-black text-white mb-6">From Application to Approval</h2>
-          <p className="text-xl text-gray-400">Our streamlined 4-step process ensures you get the results without the hassle.</p>
+          <h2 className="text-4xl sm:text-5xl font-black text-[#0F1F1C] mb-6">From Application to <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0D3B36] via-[#14534C] to-[#C9A227]">Approval</span></h2>
+          <p className="text-xl text-slate-600">Our streamlined 4-step process ensures you get the results without the hassle.</p>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
           {/* Connecting line */}
-          <div className="hidden lg:block absolute top-12 left-1/8 right-1/8 h-0.5 bg-gradient-to-r from-[#2D7B93]/0 via-[#2D7B93] to-[#2D7B93]/0 z-0"></div>
+          <div className="hidden lg:block absolute top-12 left-1/8 right-1/8 h-0.5 bg-gradient-to-r from-[#C9A227]/0 via-[#C9A227] to-[#C9A227]/0 z-0"></div>
 
           {steps.map((step, idx) => (
             <motion.div 
@@ -48,11 +48,11 @@ export default function Process() {
               transition={{ delay: idx * 0.1 }}
               className="relative z-10 flex flex-col items-center text-center"
             >
-              <div className="w-24 h-24 rounded-full bg-[#0B1120] border-2 border-[#2D7B93] flex items-center justify-center text-blue-400 mb-6 shadow-[0_0_30px_rgba(45,123,147,0.2)]">
+              <div className="w-24 h-24 rounded-full bg-white border-2 border-[#0D3B36] flex items-center justify-center text-[#0D3B36] mb-6 shadow-lg shadow-[#0D3B36]/10 ring-4 ring-[#C9A227]/15">
                 {step.icon}
               </div>
-              <h4 className="text-xl font-bold text-white mb-3">{step.title}</h4>
-              <p className="text-gray-400">{step.desc}</p>
+              <h4 className="text-xl font-bold text-[#0F1F1C] mb-3">{step.title}</h4>
+              <p className="text-slate-600">{step.desc}</p>
             </motion.div>
           ))}
         </div>

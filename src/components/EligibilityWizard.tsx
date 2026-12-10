@@ -65,12 +65,12 @@ export default function EligibilityWizard() {
   };
 
   return (
-    <div className="bg-[#111827] border border-white/10 rounded-3xl p-6 sm:p-8 shadow-[0_0_50px_rgba(0,0,0,0.5)] relative">
+    <div className="bg-white border border-[#0D3B36]/15 rounded-3xl p-6 sm:p-8 shadow-xl shadow-[#0D3B36]/8 relative">
       
       {/* Wizard Header */}
       <div className="flex items-center gap-2 mb-6">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 text-sm font-semibold text-gray-300">
-          <CheckCircle2 className="w-4 h-4 text-[#ff5722]" />
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#0D3B36]/15 bg-[#0D3B36]/5 text-sm font-semibold text-slate-700">
+          <CheckCircle2 className="w-4 h-4 text-[#0D3B36]" />
           Free Eligibility Check
         </div>
       </div>
@@ -78,9 +78,9 @@ export default function EligibilityWizard() {
       {/* Progress Bars */}
       <div className="flex gap-2 mb-8">
         {[0, 1, 2].map((stepIndex) => (
-          <div key={stepIndex} className="h-1 flex-1 bg-white/10 rounded-full overflow-hidden">
+          <div key={stepIndex} className="h-1 flex-1 bg-[#0D3B36]/10 rounded-full overflow-hidden">
             <motion.div 
-              className="h-full bg-gradient-to-r from-[#ff5722] to-[#ff7b00]"
+              className="h-full bg-gradient-to-r from-[#0D3B36] to-[#C9A227]"
               initial={{ width: stepIndex < currentStep ? "100%" : "0%" }}
               animate={{ width: stepIndex <= currentStep ? "100%" : "0%" }}
               transition={{ duration: 0.4 }}
@@ -97,8 +97,8 @@ export default function EligibilityWizard() {
           exit={{ opacity: 0, x: -20 }}
           transition={{ duration: 0.3 }}
         >
-          <p className="text-sm font-semibold text-gray-500 mb-2 uppercase tracking-wider">Question {currentStep + 1} of 3</p>
-          <h3 className="text-2xl font-bold text-white mb-6">
+          <p className="text-sm font-semibold text-slate-500 mb-2 uppercase tracking-wider">Question {currentStep + 1} of 3</p>
+          <h3 className="text-2xl font-bold text-[#0F1F1C] mb-6">
             {steps[currentStep].title}
           </h3>
 
@@ -116,16 +116,16 @@ export default function EligibilityWizard() {
                   onClick={() => handleOptionClick(option.id)}
                   className={`w-full flex items-center gap-4 p-4 rounded-xl border transition-all duration-200 text-left ${
                     isSelected 
-                      ? 'border-[#ff5722]/50 bg-[#ff5722]/10 shadow-[0_0_15px_rgba(255,87,34,0.15)]' 
-                      : 'border-white/10 hover:border-white/30 hover:bg-white/5'
+                      ? 'border-[#0D3B36] bg-[#0D3B36]/8 shadow-[0_0_15px_rgba(13,59,54,0.12)]' 
+                      : 'border-[#0D3B36]/15 hover:border-[#0D3B36]/35 hover:bg-[#0D3B36]/5'
                   }`}
                 >
                   <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors ${
-                    isSelected ? 'bg-[#ff5722]/20 text-[#ff5722]' : 'bg-white/5 text-[#ff5722]/70'
+                    isSelected ? 'bg-[#0D3B36]/12 text-[#0D3B36]' : 'bg-[#0D3B36]/5 text-[#0D3B36]/70'
                   }`}>
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className={`font-semibold ${isSelected ? 'text-white' : 'text-gray-300'}`}>
+                  <span className={`font-semibold ${isSelected ? 'text-white' : 'text-slate-700'}`}>
                     {option.label}
                   </span>
                 </button>

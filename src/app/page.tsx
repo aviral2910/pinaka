@@ -12,7 +12,7 @@ import EligibilityPopup from '@/components/EligibilityPopup';
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#080D18]">
+    <main className="min-h-screen bg-[#FAFAF8] text-[#0F1F1C] selection:bg-[#0D3B36] selection:text-white">
       <EligibilityPopup />
       <Navbar />
       <Hero />

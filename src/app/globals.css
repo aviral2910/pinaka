@@ -1,8 +1,40 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root,
+[data-theme="light"] {
+  --background: #FAFAF8;
+  --foreground: #0F1F1C;
+  --surface: #FFFFFF;
+  --primary: #0D3B36;
+  --primary-hover: #14534C;
+  --gold: #C9A227;
+  --gold-light: #E6C75A;
+  --border-subtle: rgba(13, 59, 54, 0.12);
+
+  /* Logo tokens */
+  --logo-mark-start: #0D3B36;
+  --logo-mark-end: #14534C;
+  --logo-text-start: #0D3B36;
+  --logo-text-end: #0F1F1C;
+  --logo-subtext: #526662;
+}
+
+[data-theme="dark"] {
+  --background: #09090b;
+  --foreground: #ffffff;
+  --surface: #141417;
+  --primary: #D4AF37;
+  --primary-hover: #e8c755;
+  --gold: #D4AF37;
+  --gold-light: #FFDF73;
+  --border-subtle: rgba(212, 175, 55, 0.16);
+
+  /* Logo tokens */
+  --logo-mark-start: #FFDF73;
+  --logo-mark-end: #D4AF37;
+  --logo-text-start: #FFFFFF;
+  --logo-text-end: #E4E4E7;
+  --logo-subtext: #a1a1aa;
 }
 
 @theme inline {
@@ -12,21 +44,196 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 html {
   scroll-behavior: smooth;
+  background-color: var(--background);
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+[data-theme="dark"] body {
+  background-image:
+    radial-gradient(circle at 15% 50%, rgba(212, 175, 55, 0.07), transparent 28%),
+    radial-gradient(circle at 85% 30%, rgba(212, 175, 55, 0.05), transparent 28%);
+}
+
+.premium-gradient-text {
+  background: linear-gradient(135deg, #0D3B36 0%, #1B6B62 60%, #C9A227 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="dark"] .premium-gradient-text {
+  background: linear-gradient(135deg, #FFDF73 0%, #D4AF37 50%, #997A15 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ==========================================================================
+   DARK THEME (Obsidian Black & Metallic Gold — Healing Milestones Style)
+   Activated via Firebase Remote Config: site_theme = "dark"
+   ========================================================================== */
+
+[data-theme="dark"] .bg-\[\#FAFAF8\],
+[data-theme="dark"] .bg-\[\#FAFAF8\]\/95 {
+  background-color: #09090b !important;
+}
+
+[data-theme="dark"] header.bg-\[\#FAFAF8\]\/95 {
+  background-color: rgba(9, 9, 11, 0.92) !important;
+}
+
+[data-theme="dark"] .bg-\[\#F3F4F0\] {
+  background-color: #09090b !important;
+}
+
+[data-theme="dark"] .bg-white,
+[data-theme="dark"] .bg-white\/95 {
+  background-color: #141417 !important;
+}
+
+[data-theme="dark"] section.bg-white {
+  background-color: #0e0e11 !important;
+}
+
+[data-theme="dark"] .bg-\[\#0D3B36\] {
+  background-color: #0e0e11 !important;
+}
+
+[data-theme="dark"] footer.bg-\[\#0D3B36\] {
+  background-color: #050507 !important;
+}
+
+[data-theme="dark"] .bg-\[\#0D3B36\]\/5,
+[data-theme="dark"] .bg-\[\#0D3B36\]\/8,
+[data-theme="dark"] .bg-\[\#0D3B36\]\/10,
+[data-theme="dark"] .bg-\[\#0D3B36\]\/12 {
+  background-color: rgba(212, 175, 55, 0.1) !important;
+}
+
+[data-theme="dark"] .bg-\[\#C9A227\]\/12 {
+  background-color: rgba(212, 175, 55, 0.14) !important;
+}
+
+[data-theme="dark"] .bg-\[\#E4EFEA\] {
+  background-color: #27272a !important;
+}
+
+/* Text colors */
+[data-theme="dark"] .text-\[\#0F1F1C\] {
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .text-slate-700,
+[data-theme="dark"] .text-slate-600 {
+  color: #a1a1aa !important;
+}
+
+[data-theme="dark"] .text-slate-500,
+[data-theme="dark"] .text-slate-400 {
+  color: #71717a !important;
+}
+
+[data-theme="dark"] .text-\[\#0D3B36\],
+[data-theme="dark"] .text-\[\#A67C1E\],
+[data-theme="dark"] .text-\[\#B88F1E\],
+[data-theme="dark"] .text-\[\#C9A227\] {
+  color: #D4AF37 !important;
+}
+
+[data-theme="dark"] .text-\[\#E6C75A\] {
+  color: #FFDF73 !important;
+}
+
+[data-theme="dark"] .text-emerald-100,
+[data-theme="dark"] .text-emerald-100\/80,
+[data-theme="dark"] .text-emerald-100\/75,
+[data-theme="dark"] .text-emerald-200\/75,
+[data-theme="dark"] .text-emerald-200\/70 {
+  color: #a1a1aa !important;
+}
+
+[data-theme="dark"] .hover\:text-\[\#0D3B36\]:hover,
+[data-theme="dark"] .hover\:text-\[\#B88F1E\]:hover,
+[data-theme="dark"] .hover\:text-\[\#E6C75A\]:hover {
+  color: #FFDF73 !important;
+}
+
+/* Primary emerald gradient buttons -> Metallic Gold buttons with black text */
+[data-theme="dark"] .from-\[\#0D3B36\].to-\[\#14534C\],
+[data-theme="dark"] .from-\[\#0D3B36\].to-\[\#1B6B62\] {
+  background-image: linear-gradient(to right, #D4AF37, #b89326) !important;
+}
+
+[data-theme="dark"] button.from-\[\#0D3B36\],
+[data-theme="dark"] a.from-\[\#0D3B36\] {
+  color: #09090b !important;
+  box-shadow: 0 4px 24px rgba(212, 175, 55, 0.3) !important;
+}
+
+[data-theme="dark"] button.from-\[\#0D3B36\] svg,
+[data-theme="dark"] a.from-\[\#0D3B36\] svg {
+  color: #09090b !important;
+}
+
+/* Gradient headline text & progress bars */
+[data-theme="dark"] .from-\[\#0D3B36\].via-\[\#14534C\].to-\[\#C9A227\],
+[data-theme="dark"] .from-\[\#0D3B36\].to-\[\#C9A227\] {
+  background-image: linear-gradient(to right, #FFDF73, #D4AF37, #b89326) !important;
+}
+
+/* Borders */
+[data-theme="dark"] .border-\[\#0D3B36\]\/10,
+[data-theme="dark"] .border-\[\#0D3B36\]\/12,
+[data-theme="dark"] .border-\[\#0D3B36\]\/15,
+[data-theme="dark"] .border-\[\#0D3B36\]\/20 {
+  border-color: rgba(212, 175, 55, 0.18) !important;
+}
+
+[data-theme="dark"] .border-\[\#0D3B36\] {
+  border-color: #D4AF37 !important;
+}
+
+/* Inputs & selects in dark mode */
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  background-color: #09090b !important;
+  color: #ffffff !important;
+  border-color: rgba(212, 175, 55, 0.22) !important;
+}
+
+[data-theme="dark"] option {
+  background-color: #09090b !important;
+  color: #ffffff !important;
+}
+
+/* India Map SVG states & Sector donut rings in dark mode */
+[data-theme="dark"] .rsm-geography {
+  fill: #1c1912 !important;
+  stroke: #D4AF37 !important;
+}
+
+[data-theme="dark"] .rsm-geography:hover {
+  fill: #D4AF37 !important;
+  stroke: #FFDF73 !important;
+}
+
+[data-theme="dark"] .text-\[\#E4EFEA\] {
+  color: #27272a !important;
+}
+
+/* Marquee edge fade masks in dark mode */
+[data-theme="dark"] .from-\[\#F3F4F0\] {
+  --tw-gradient-from: #09090b !important;
 }
 
 @keyframes marquee {

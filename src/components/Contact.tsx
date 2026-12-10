@@ -24,7 +24,7 @@ export default function Contact() {
     setIsSubmitting(true);
     
     try {
-      await fetch("https://formsubmit.co/ajax/618d233653e5c3d8575cc2816e0896f6", {
+      await fetch("https://formsubmit.co/ajax/info@pinakaadvisory.com", {
         method: "POST",
         headers: { 
             'Content-Type': 'application/json',
@@ -54,13 +54,13 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="scroll-mt-24 py-24 bg-[#080D18] border-t border-white/5">
+    <section id="contact" className="scroll-mt-24 py-24 bg-[#FAFAF8] border-t border-[#0D3B36]/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-4xl sm:text-5xl font-black text-white mb-6">
-            Get in Touch
+          <h2 className="text-4xl sm:text-5xl font-black text-[#0F1F1C] mb-6">
+            Get in <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0D3B36] via-[#14534C] to-[#C9A227]">Touch</span>
           </h2>
-          <p className="text-xl text-gray-400">
+          <p className="text-xl text-slate-600">
             Have questions about business registration or funding? Our experts are here to help.
           </p>
         </div>
@@ -71,15 +71,15 @@ export default function Contact() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="bg-[#0B1120] p-8 rounded-2xl shadow-sm border border-white/5 flex items-start gap-4 hover:border-white/10 transition-colors"
+              className="bg-white p-8 rounded-2xl shadow-xs border border-[#0D3B36]/10 flex items-start gap-4 hover:border-[#C9A227]/50 transition-colors"
             >
-              <div className="bg-blue-500/10 p-4 rounded-xl text-blue-400">
+              <div className="bg-[#0D3B36] p-4 rounded-xl text-[#E6C75A]">
                 <Phone className="h-6 w-6" />
               </div>
               <div>
-                <h4 className="text-lg font-bold text-gray-100 mb-1">Call Us</h4>
-                <p className="text-gray-400">+91 8796670959</p>
-                <p className="text-gray-500 text-sm mt-1">Mon-Sat, 9AM-6PM</p>
+                <h4 className="text-lg font-bold text-[#0F1F1C] mb-1">Call Us</h4>
+                <p className="text-slate-700 font-medium">+91 8796670959</p>
+                <p className="text-slate-500 text-sm mt-1">Mon-Sat, 9AM-6PM</p>
               </div>
             </motion.div>
 
@@ -88,15 +88,15 @@ export default function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="bg-[#0B1120] p-8 rounded-2xl shadow-sm border border-white/5 flex items-start gap-4 hover:border-white/10 transition-colors"
+              className="bg-white p-8 rounded-2xl shadow-xs border border-[#0D3B36]/10 flex items-start gap-4 hover:border-[#C9A227]/50 transition-colors"
             >
-              <div className="bg-blue-500/10 p-4 rounded-xl text-blue-400">
+              <div className="bg-[#0D3B36] p-4 rounded-xl text-[#E6C75A]">
                 <Mail className="h-6 w-6" />
               </div>
               <div>
-                <h4 className="text-lg font-bold text-gray-100 mb-1">Email Us</h4>
-                <p className="text-gray-400">consult@pinakaadvisory.com</p>
-                <p className="text-gray-500 text-sm mt-1">Online support</p>
+                <h4 className="text-lg font-bold text-[#0F1F1C] mb-1">Email Us</h4>
+                <p className="text-slate-700 font-medium">info@pinakaadvisory.com</p>
+                <p className="text-slate-500 text-sm mt-1">Online support</p>
               </div>
             </motion.div>
 
@@ -105,14 +105,14 @@ export default function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
-              className="bg-[#0B1120] p-8 rounded-2xl shadow-sm border border-white/5 flex items-start gap-4 hover:border-white/10 transition-colors"
+              className="bg-white p-8 rounded-2xl shadow-xs border border-[#0D3B36]/10 flex items-start gap-4 hover:border-[#C9A227]/50 transition-colors"
             >
-              <div className="bg-blue-500/10 p-4 rounded-xl text-blue-400">
+              <div className="bg-[#0D3B36] p-4 rounded-xl text-[#E6C75A]">
                 <MapPin className="h-6 w-6" />
               </div>
               <div>
-                <h4 className="text-lg font-bold text-gray-100 mb-1">Visit Us</h4>
-                <p className="text-gray-400 leading-relaxed">PLOT NO 3 khasra 1896 kanha nagar<br />KALLI PASCHIM LUCKNOW UP 226014, INDIA</p>
+                <h4 className="text-lg font-bold text-[#0F1F1C] mb-1">Visit Us</h4>
+                <p className="text-slate-600 leading-relaxed">PLOT NO 3 khasra 1896 kanha nagar<br />KALLI PASCHIM LUCKNOW UP 226014, INDIA</p>
               </div>
             </motion.div>
           </div>
@@ -121,38 +121,38 @@ export default function Contact() {
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="lg:col-span-2 bg-[#0B1120] rounded-3xl p-8 sm:p-12 shadow-xl border border-white/5"
+            className="lg:col-span-2 bg-white rounded-3xl p-8 sm:p-12 shadow-md border border-[#0D3B36]/12"
           >
-            <h3 className="text-3xl font-bold text-white mb-8">Send us a message</h3>
+            <h3 className="text-3xl font-bold text-[#0F1F1C] mb-8">Send us a message</h3>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid sm:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-400 mb-2">First Name <span className="text-red-400">*</span></label>
-                  <input type="text" name="firstName" value={formData.firstName} onChange={handleChange} required className="w-full px-5 py-4 bg-[#111827] text-white rounded-xl border border-white/10 focus:ring-2 focus:ring-[#2D7B93] focus:border-transparent outline-none transition-all placeholder:text-gray-600" placeholder="John" />
+                  <label className="block text-sm font-semibold text-slate-700 mb-2">First Name <span className="text-[#B88F1E]">*</span></label>
+                  <input type="text" name="firstName" value={formData.firstName} onChange={handleChange} required className="w-full px-5 py-4 bg-[#FAFAF8] text-[#0F1F1C] rounded-xl border border-[#0D3B36]/20 focus:ring-2 focus:ring-[#0D3B36] focus:border-transparent outline-none transition-all placeholder:text-slate-400" placeholder="John" />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-400 mb-2">Last Name <span className="text-red-400">*</span></label>
-                  <input type="text" name="lastName" value={formData.lastName} onChange={handleChange} required className="w-full px-5 py-4 bg-[#111827] text-white rounded-xl border border-white/10 focus:ring-2 focus:ring-[#2D7B93] focus:border-transparent outline-none transition-all placeholder:text-gray-600" placeholder="Doe" />
+                  <label className="block text-sm font-semibold text-slate-700 mb-2">Last Name <span className="text-[#B88F1E]">*</span></label>
+                  <input type="text" name="lastName" value={formData.lastName} onChange={handleChange} required className="w-full px-5 py-4 bg-[#FAFAF8] text-[#0F1F1C] rounded-xl border border-[#0D3B36]/20 focus:ring-2 focus:ring-[#0D3B36] focus:border-transparent outline-none transition-all placeholder:text-slate-400" placeholder="Doe" />
                 </div>
               </div>
               
               <div className="grid sm:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-400 mb-2">Email Address <span className="text-red-400">*</span></label>
-                  <input type="email" name="email" value={formData.email} onChange={handleChange} required className="w-full px-5 py-4 bg-[#111827] text-white rounded-xl border border-white/10 focus:ring-2 focus:ring-[#2D7B93] focus:border-transparent outline-none transition-all placeholder:text-gray-600" placeholder="john@example.com" />
+                  <label className="block text-sm font-semibold text-slate-700 mb-2">Email Address <span className="text-[#B88F1E]">*</span></label>
+                  <input type="email" name="email" value={formData.email} onChange={handleChange} required className="w-full px-5 py-4 bg-[#FAFAF8] text-[#0F1F1C] rounded-xl border border-[#0D3B36]/20 focus:ring-2 focus:ring-[#0D3B36] focus:border-transparent outline-none transition-all placeholder:text-slate-400" placeholder="john@example.com" />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-400 mb-2">Phone Number <span className="text-red-400">*</span></label>
-                  <input type="tel" name="phone" value={formData.phone} onChange={handleChange} required className="w-full px-5 py-4 bg-[#111827] text-white rounded-xl border border-white/10 focus:ring-2 focus:ring-[#2D7B93] focus:border-transparent outline-none transition-all placeholder:text-gray-600" placeholder="+91" />
+                  <label className="block text-sm font-semibold text-slate-700 mb-2">Phone Number <span className="text-[#B88F1E]">*</span></label>
+                  <input type="tel" name="phone" value={formData.phone} onChange={handleChange} required className="w-full px-5 py-4 bg-[#FAFAF8] text-[#0F1F1C] rounded-xl border border-[#0D3B36]/20 focus:ring-2 focus:ring-[#0D3B36] focus:border-transparent outline-none transition-all placeholder:text-slate-400" placeholder="+91" />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-gray-400 mb-2">Your Message <span className="text-red-400">*</span></label>
-                <textarea rows={4} name="message" value={formData.message} onChange={handleChange} required className="w-full px-5 py-4 bg-[#111827] text-white rounded-xl border border-white/10 focus:ring-2 focus:ring-[#2D7B93] focus:border-transparent outline-none transition-all resize-none placeholder:text-gray-600" placeholder="Tell us about your business needs..."></textarea>
+                <label className="block text-sm font-semibold text-slate-700 mb-2">Your Message <span className="text-[#B88F1E]">*</span></label>
+                <textarea rows={4} name="message" value={formData.message} onChange={handleChange} required className="w-full px-5 py-4 bg-[#FAFAF8] text-[#0F1F1C] rounded-xl border border-[#0D3B36]/20 focus:ring-2 focus:ring-[#0D3B36] focus:border-transparent outline-none transition-all resize-none placeholder:text-slate-400" placeholder="Tell us about your business needs..."></textarea>
               </div>
 
-              <button type="submit" disabled={isSubmitting || isSuccess} className="inline-flex justify-center items-center gap-2 bg-gradient-to-r from-[#2D7B93] to-[#1E527D] hover:from-[#3a9cb7] hover:to-[#256499] text-white px-8 py-4 rounded-xl text-lg font-bold transition-all shadow-[0_0_30px_rgba(45,123,147,0.3)] w-full sm:w-auto disabled:opacity-70 disabled:cursor-not-allowed">
+              <button type="submit" disabled={isSubmitting || isSuccess} className="inline-flex justify-center items-center gap-2 bg-gradient-to-r from-[#0D3B36] to-[#14534C] hover:from-[#14534C] hover:to-[#1B6B62] text-white px-8 py-4 rounded-xl text-lg font-bold transition-all shadow-lg shadow-[#0D3B36]/20 border border-[#C9A227]/30 w-full sm:w-auto disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer">
                 {isSubmitting ? (
                   'Sending...'
                 ) : isSuccess ? (
@@ -160,7 +160,7 @@ export default function Contact() {
                 ) : (
                   <>
                     Send Message
-                    <Send className="h-5 w-5" />
+                    <Send className="h-5 w-5 text-[#E6C75A]" />
                   </>
                 )}
               </button>

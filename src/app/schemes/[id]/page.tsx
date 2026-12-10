@@ -20,7 +20,7 @@ export default async function SchemePage({ params }: { params: Promise<{ id: str
   }
 
   return (
-    <div className="min-h-screen bg-[#0B1120] text-white selection:bg-[#2D7B93] selection:text-white flex flex-col">
+    <div className="min-h-screen bg-[#FAFAF8] text-[#0F1F1C] selection:bg-[#0D3B36] selection:text-white flex flex-col">
       <Navbar />
       
       <main className="flex-grow pt-24 pb-20">
