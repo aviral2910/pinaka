@@ -1,74 +1,111 @@
-"use client";
+import type { Metadata } from "next";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { siteConfig } from "@/lib/siteConfig";
 
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description:
+    "Privacy Policy for Pinaka Advisory LLP detailing how client contact and business inquiry information is collected, protected, and used.",
+  alternates: { canonical: "/privacy-policy" },
+};
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="min-h-screen bg-[#FAFAF8] text-[#0F1F1C] selection:bg-[#0D3B36] selection:text-white flex flex-col">
+    <div className="min-h-screen flex flex-col bg-[#F4F1EA] text-[#101010]">
       <Navbar />
-      
-      <main className="flex-grow pt-32 pb-20">
+      <main className="flex-1 py-16 sm:py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white border border-[#0D3B36]/15 p-8 sm:p-12 rounded-3xl shadow-xl">
-            <h1 className="text-3xl sm:text-4xl font-black mb-8 text-[#0D3B36]">Privacy Policy</h1>
-            
-            <div className="space-y-8 text-slate-700 leading-relaxed">
+          <div className="bg-[#FFFFFF] border border-black/10 p-8 sm:p-12 rounded-3xl shadow-xs">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9E7B3A] mb-2">
+              Legal &amp; Governance
+            </p>
+            <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#101010] mb-8">
+              Privacy Policy
+            </h1>
+
+            <div className="space-y-8 text-neutral-700 leading-relaxed text-sm sm:text-base">
               <section>
-                <h2 className="text-xl font-bold text-[#0F1F1C] mb-3">1. Introduction</h2>
-                <p>Welcome to Pinaka Advisory LLP. We respect your privacy and are committed to protecting your personal data. This privacy policy will inform you as to how we look after your personal data when you visit our website and tell you about your privacy rights.</p>
+                <h2 className="font-display text-xl font-bold text-[#101010] mb-3">
+                  1. Introduction
+                </h2>
+                <p>
+                  Welcome to {siteConfig.name}. We respect your privacy and are committed to
+                  protecting your personal and business inquiry data. This privacy policy explains
+                  how we collect, use, and safeguard information shared through{" "}
+                  <strong>pinakaadvisory.com</strong>.
+                </p>
               </section>
 
               <section>
-                <h2 className="text-xl font-bold text-[#0F1F1C] mb-3">2. The Data We Collect About You</h2>
-                <p className="mb-2">We may collect, use, store and transfer different kinds of personal data about you which we have grouped together as follows:</p>
+                <h2 className="font-display text-xl font-bold text-[#101010] mb-3">
+                  2. Information We Collect
+                </h2>
                 <ul className="list-disc pl-5 space-y-2">
-                  <li><strong>Identity Data:</strong> includes first name, last name, username or similar identifier.</li>
-                  <li><strong>Contact Data:</strong> includes email address and telephone numbers.</li>
-                  <li><strong>Business Data:</strong> includes your company name, industry, and funding requirements.</li>
-                  <li><strong>Technical Data:</strong> includes internet protocol (IP) address, your login data, browser type and version.</li>
+                  <li>
+                    <strong>Contact &amp; Identity Data:</strong> Full name, email address, mobile
+                    number, and city.
+                  </li>
+                  <li>
+                    <strong>Business Inquiry Data:</strong> Business name, business type, advisory
+                    service required, and indicative funding requirement range.
+                  </li>
+                  <li>
+                    <strong>Sensitive Documents Policy:</strong> We do <strong>not</strong> collect
+                    PAN, Aadhaar, bank statements, or sensitive KYC documents through our public
+                    website forms.
+                  </li>
+                  <li>
+                    <strong>Technical Data:</strong> Standard analytics and browser diagnostics
+                    used to improve website performance and accessibility.
+                  </li>
                 </ul>
               </section>
 
               <section>
-                <h2 className="text-xl font-bold text-[#0F1F1C] mb-3">3. How We Use Your Data</h2>
-                <p className="mb-2">We will only use your personal data when the law allows us to. Most commonly, we will use your personal data in the following circumstances:</p>
+                <h2 className="font-display text-xl font-bold text-[#101010] mb-3">
+                  3. How We Use Your Data
+                </h2>
                 <ul className="list-disc pl-5 space-y-2">
-                  <li>To provide consultancy and advisory services to your business.</li>
-                  <li>To process and manage your applications for government schemes, loans, and subsidies.</li>
-                  <li>To manage our relationship with you, including notifying you about changes to our terms or privacy policy.</li>
-                  <li>To communicate with you regarding your application status.</li>
+                  <li>To respond to your consultation requests and evaluate advisory scope.</li>
+                  <li>To coordinate business consulting, DPR preparation, and compliance services.</li>
+                  <li>To communicate updates regarding your active advisory mandate.</li>
                 </ul>
               </section>
 
               <section>
-                <h2 className="text-xl font-bold text-[#0F1F1C] mb-3">4. Data Security</h2>
-                <p>We have put in place appropriate security measures to prevent your personal data from being accidentally lost, used, or accessed in an unauthorized way, altered, or disclosed. In addition, we limit access to your personal data to those employees, agents, contractors, and other third parties who have a business need to know.</p>
+                <h2 className="font-display text-xl font-bold text-[#101010] mb-3">
+                  4. Data Security &amp; Confidentiality
+                </h2>
+                <p>
+                  We restrict access to client information to authorized advisory team members and
+                  never sell or rent your contact details to third-party marketers.
+                </p>
               </section>
 
               <section>
-                <h2 className="text-xl font-bold text-[#0F1F1C] mb-3">5. Third-Party Links</h2>
-                <p>This website may include links to third-party websites, plug-ins, and applications. Clicking on those links or enabling those connections may allow third parties to collect or share data about you. We do not control these third-party websites and are not responsible for their privacy statements.</p>
-              </section>
-
-              <section>
-                <h2 className="text-xl font-bold text-[#0F1F1C] mb-3">6. Contact Details</h2>
-                <p>If you have any questions about this privacy policy or our privacy practices, please contact us at:</p>
-                <div className="mt-2 bg-[#0D3B36]/5 p-4 rounded-xl border border-[#0D3B36]/15">
-                  <p><strong>Email:</strong> info@pinakaadvisory.com</p>
-                  <p><strong>Phone:</strong> +91 8796670959</p>
-                  <p><strong>Address:</strong> PLOT NO 3 khasra 1896 kanha nagar, KALLI PASCHIM LUCKNOW UP 226014, INDIA</p>
+                <h2 className="font-display text-xl font-bold text-[#101010] mb-3">
+                  5. Contact Details
+                </h2>
+                <div className="mt-3 bg-[#F4F1EA] p-5 rounded-2xl border border-black/8 space-y-1.5">
+                  <p>
+                    <strong>Entity:</strong> {siteConfig.name}
+                  </p>
+                  <p>
+                    <strong>Email:</strong> {siteConfig.email}
+                  </p>
+                  <p>
+                    <strong>Phone:</strong> {siteConfig.phone}
+                  </p>
+                  <p>
+                    <strong>Address:</strong> {siteConfig.address.full}
+                  </p>
                 </div>
               </section>
-            </div>
-            
-            <div className="mt-12 pt-6 border-t border-[#0D3B36]/15 text-sm text-slate-500">
-              Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
             </div>
           </div>
         </div>
       </main>
-
       <Footer />
     </div>
   );

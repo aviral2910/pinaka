@@ -163,18 +163,18 @@ export default function EligibilityPopup() {
                 </div>
               </div>
 
-              <div className="relative z-10 pt-6 border-t border-[#0D3B36]/15 grid grid-cols-3 gap-2 text-center">
+              <div className="relative z-10 pt-6 border-t border-white/10 grid grid-cols-3 gap-2 text-center">
                 <div>
-                  <div className="text-xl sm:text-2xl font-black text-white">2,000+</div>
-                  <div className="text-xs text-emerald-200/75 mt-1">Businesses Helped</div>
+                  <div className="text-lg sm:text-xl font-black text-white">7-Step</div>
+                  <div className="text-xs text-emerald-200/75 mt-1">End-to-End Support</div>
                 </div>
                 <div className="border-x border-[#D4AF37]/20">
-                  <div className="text-xl sm:text-2xl font-black text-white">100%</div>
-                  <div className="text-xs text-emerald-200/75 mt-1">Online Process</div>
+                  <div className="text-lg sm:text-xl font-black text-white">Bankable</div>
+                  <div className="text-xs text-emerald-200/75 mt-1">DPR &amp; CMA Pack</div>
                 </div>
                 <div>
-                  <div className="text-xl sm:text-2xl font-black text-white">24 hrs</div>
-                  <div className="text-xs text-emerald-200/75 mt-1">Response Time</div>
+                  <div className="text-lg sm:text-xl font-black text-white">Pan-India</div>
+                  <div className="text-xs text-emerald-200/75 mt-1">Advisory Desk</div>
                 </div>
               </div>
             </div>

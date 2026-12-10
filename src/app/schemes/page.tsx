@@ -83,19 +83,19 @@ export default function SchemesPage() {
                 </a>
               </div>
 
-              {/* Stats */}
+              {/* Factual Advisory Scope */}
               <div className="grid grid-cols-3 gap-4">
-                <div className="bg-white border border-[#0D3B36]/15 p-4 rounded-2xl">
-                  <div className="text-2xl font-black text-[#0D3B36] mb-1">50+</div>
-                  <div className="text-xs text-slate-600 font-medium">Schemes Covered</div>
+                <div className="bg-white border border-black/10 p-4 rounded-2xl">
+                  <div className="text-lg font-black text-[#101010] mb-1">DPR &amp; CMA</div>
+                  <div className="text-xs text-neutral-600 font-medium">Bank-Ready Projections</div>
                 </div>
-                <div className="bg-white border border-[#0D3B36]/15 p-4 rounded-2xl">
-                  <div className="text-2xl font-black text-[#0D3B36] mb-1">95%</div>
-                  <div className="text-xs text-slate-600 font-medium">Documentation Accuracy</div>
+                <div className="bg-white border border-black/10 p-4 rounded-2xl">
+                  <div className="text-lg font-black text-[#101010] mb-1">7-Step</div>
+                  <div className="text-xs text-neutral-600 font-medium">End-to-End Support</div>
                 </div>
-                <div className="bg-white border border-[#0D3B36]/15 p-4 rounded-2xl">
-                  <div className="text-2xl font-black text-[#0D3B36] mb-1">20K+</div>
-                  <div className="text-xs text-slate-600 font-medium">Businesses Guided</div>
+                <div className="bg-white border border-black/10 p-4 rounded-2xl">
+                  <div className="text-lg font-black text-[#101010] mb-1">Pan-India</div>
+                  <div className="text-xs text-neutral-600 font-medium">Startup &amp; MSME Desk</div>
                 </div>
               </div>
             </div>

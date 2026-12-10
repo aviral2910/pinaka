@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { schemesData, getSchemeBySlug } from '@/data/schemes';
 import Navbar from '@/components/Navbar';
@@ -9,6 +10,21 @@ export function generateStaticParams() {
   return schemesData.map((scheme) => ({
     id: scheme.slug,
   }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const scheme = getSchemeBySlug(id);
+  if (!scheme) return { title: 'Scheme Not Found' };
+  return {
+    title: `${scheme.name} — Advisory & Documentation`,
+    description: scheme.overview,
+    alternates: { canonical: `/schemes/${scheme.slug}` },
+  };
 }
 
 export default async function SchemePage({ params }: { params: Promise<{ id: string }> }) {

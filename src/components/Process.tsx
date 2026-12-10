@@ -1,60 +1,94 @@
-"use client";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Building2,
+  ClipboardCheck,
+  FileSpreadsheet,
+  FileText,
+  Handshake,
+  PhoneCall,
+  SearchCheck,
+} from "lucide-react";
+import { PROCESS_STEPS } from "@/data/advisoryData";
 
-import { motion } from 'framer-motion';
-import { PhoneCall, FileText, Send, Landmark } from 'lucide-react';
-
-const steps = [
-  {
-    icon: <PhoneCall className="w-8 h-8" />,
-    title: "Get Consultation",
-    desc: "Connect with our experts to discuss your business needs and eligibility."
-  },
-  {
-    icon: <FileText className="w-8 h-8" />,
-    title: "Documentation",
-    desc: "We help you gather and prepare all the necessary documents seamlessly."
-  },
-  {
-    icon: <Send className="w-8 h-8" />,
-    title: "Application",
-    desc: "We file and follow up on your applications with the respective authorities."
-  },
-  {
-    icon: <Landmark className="w-8 h-8" />,
-    title: "Approval",
-    desc: "Receive your funding, registration, or compliance certificates successfully."
-  }
+const STEP_ICONS = [
+  PhoneCall,
+  SearchCheck,
+  Building2,
+  FileSpreadsheet,
+  FileText,
+  Handshake,
+  ClipboardCheck,
 ];
 
 export default function Process() {
   return (
-    <section id="process" className="scroll-mt-24 py-24 bg-[#FAFAF8] border-t border-[#0D3B36]/10 relative">
+    <section id="process" className="py-24 bg-[#F4F1EA] border-b border-black/8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-4xl sm:text-5xl font-black text-[#0F1F1C] mb-6">From Application to <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0D3B36] via-[#14534C] to-[#C9A227]">Approval</span></h2>
-          <p className="text-xl text-slate-600">Our streamlined 4-step process ensures you get the results without the hassle.</p>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16">
+          <div className="max-w-3xl">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9E7B3A] mb-3">
+              Our 7-Step End-to-End Process
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#101010] leading-tight mb-4">
+              Not Just Scheme Information — Complete Execution &amp; Documentation Support
+            </h2>
+            <p className="text-base sm:text-lg text-neutral-600 leading-relaxed">
+              We guide founders and MSMEs across every milestone — from initial viability
+              assessment and DPR preparation to bank coordination and disbursement formalities.
+            </p>
+          </div>
+          <Link
+            href="/our-process"
+            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#101010] hover:text-[#9E7B3A] transition-colors shrink-0"
+          >
+            Detailed Process Guide
+            <ArrowRight className="w-4 h-4 text-[#C6A15B]" />
+          </Link>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
-          {/* Connecting line */}
-          <div className="hidden lg:block absolute top-12 left-1/8 right-1/8 h-0.5 bg-gradient-to-r from-[#C9A227]/0 via-[#C9A227] to-[#C9A227]/0 z-0"></div>
+        <div className="relative">
+          {/* Desktop timeline connector */}
+          <div
+            className="hidden lg:block absolute left-8 top-8 bottom-8 w-px bg-gradient-to-b from-[#C6A15B] via-[#C6A15B]/50 to-[#C6A15B]"
+            aria-hidden="true"
+          />
 
-          {steps.map((step, idx) => (
-            <motion.div 
-              key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.1 }}
-              className="relative z-10 flex flex-col items-center text-center"
-            >
-              <div className="w-24 h-24 rounded-full bg-white border-2 border-[#0D3B36] flex items-center justify-center text-[#0D3B36] mb-6 shadow-lg shadow-[#0D3B36]/10 ring-4 ring-[#C9A227]/15">
-                {step.icon}
-              </div>
-              <h4 className="text-xl font-bold text-[#0F1F1C] mb-3">{step.title}</h4>
-              <p className="text-slate-600">{step.desc}</p>
-            </motion.div>
-          ))}
+          <div className="space-y-5">
+            {PROCESS_STEPS.map((item, idx) => {
+              const Icon = STEP_ICONS[idx] || ClipboardCheck;
+              return (
+                <div
+                  key={item.step}
+                  className="relative flex flex-col sm:flex-row items-start gap-5 sm:gap-7 bg-[#FFFFFF] border border-black/8 hover:border-[#C6A15B]/60 rounded-2xl p-6 sm:p-7 transition-all shadow-xs"
+                >
+                  <div className="flex items-center gap-4 shrink-0">
+                    <div className="w-14 h-14 rounded-2xl bg-[#101010] text-[#C6A15B] border border-[#C6A15B]/40 flex items-center justify-center relative z-10">
+                      <Icon className="w-6 h-6" />
+                    </div>
+                    <span className="sm:hidden text-xs font-bold uppercase tracking-[0.2em] text-[#9E7B3A]">
+                      Step {item.step}
+                    </span>
+                  </div>
+
+                  <div className="flex-1">
+                    <div className="hidden sm:flex items-center gap-3 mb-1.5">
+                      <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#9E7B3A]">
+                        Step {item.step}
+                      </span>
+                      <span className="h-px w-8 bg-[#C6A15B]/50" />
+                    </div>
+                    <h3 className="font-display text-xl sm:text-2xl font-bold text-[#101010] mb-2">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm sm:text-base text-neutral-600 leading-relaxed max-w-3xl">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
