@@ -63,6 +63,11 @@ export default function ContactForm() {
       return;
     }
 
+    if (!form.fullName.trim() || !form.email.trim() || !form.businessName.trim() || !form.businessType || !form.city.trim() || !form.serviceRequired || !form.message.trim()) {
+      setErrorMsg("Please fill in all required fields marked with *.");
+      return;
+    }
+
     const cleanedMobile = form.mobile.replace(/\D/g, "");
     if (cleanedMobile.length < 10 || cleanedMobile.length > 13) {
       setErrorMsg("Please enter a valid 10-digit mobile number.");
@@ -76,36 +81,18 @@ export default function ContactForm() {
 
     setStatus("submitting");
 
-    try {
-      // 1. Store lead securely in Cloud Firestore (best-effort; never blocks email delivery)
-      try {
-        const db = getFirestore(app);
-        await addDoc(collection(db, "leads"), {
-          fullName: form.fullName.trim(),
-          mobile: cleanedMobile,
-          email: form.email.trim().toLowerCase(),
-          businessName: form.businessName.trim(),
-          businessType: form.businessType,
-          city: form.city.trim(),
-          serviceRequired: form.serviceRequired,
-          fundingRequirement: form.fundingRequirement,
-          requiredAmount: form.requiredAmount || "Not Specified",
-          message: form.message.trim(),
-          consentGiven: true,
-          source: "pinakaadvisory.com/contact",
-          createdAt: serverTimestamp(),
-        });
-      } catch {
-        // Firestore collection/rules may not be provisioned yet; email notification still proceeds
-      }
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
 
-      // 2. Send structured email notification to info@pinakaadvisory.com via FormSubmit
+    try {
+      // 1. Send structured email notification to info@pinakaadvisory.com via FormSubmit first (fast & reliable)
       const res = await fetch(siteConfig.formSubmitEndpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
+        signal: controller.signal,
         body: JSON.stringify({
           _subject: `New Consultation Request: ${form.fullName} (${form.businessName || form.city}) — Pinaka Advisory`,
           _template: "box",
@@ -117,19 +104,44 @@ export default function ContactForm() {
           "Business Type": form.businessType,
           "City": form.city.trim(),
           "Service Required": form.serviceRequired,
-          "Funding Requirement": form.fundingRequirement,
+          "Funding Requirement": form.fundingRequirement || "Not Specified",
           "Required Amount": form.requiredAmount || "Not Applicable",
           "Message": form.message.trim(),
         }),
       });
 
+      clearTimeout(timeoutId);
+
       if (!res.ok) {
         throw new Error("Submission request failed");
+      }
+
+      // 2. Best-effort background Firestore lead write (non-blocking so it can never hang the UI)
+      try {
+        const db = getFirestore(app);
+        void addDoc(collection(db, "leads"), {
+          fullName: form.fullName.trim(),
+          mobile: cleanedMobile,
+          email: form.email.trim().toLowerCase(),
+          businessName: form.businessName.trim(),
+          businessType: form.businessType,
+          city: form.city.trim(),
+          serviceRequired: form.serviceRequired,
+          fundingRequirement: form.fundingRequirement || "Not Specified",
+          requiredAmount: form.requiredAmount || "Not Specified",
+          message: form.message.trim(),
+          consentGiven: true,
+          source: "pinakaadvisory.com/contact",
+          createdAt: serverTimestamp(),
+        }).catch(() => {});
+      } catch {
+        // Ignore if Firestore is not provisioned
       }
 
       setStatus("success");
       setForm(INITIAL_STATE);
     } catch {
+      clearTimeout(timeoutId);
       setStatus("error");
       setErrorMsg(
         "We could not submit your request right now. Please try again or reach us directly on WhatsApp."
