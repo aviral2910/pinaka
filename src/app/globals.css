@@ -1,47 +1,73 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   PINAKA ADVISORY LLP — CORPORATE DESIGN SYSTEM (STAGE 2)
+   Brand Palette:
+   - Matte Black:   #101010
+   - Metallic Gold: #C6A15B
+   - White:         #FFFFFF
+   - Off White:     #F4F1EA
+   ========================================================================== */
+
 :root,
 [data-theme="light"] {
-  --background: #FAFAF8;
-  --foreground: #0F1F1C;
+  --pinaka-black: #101010;
+  --pinaka-charcoal: #1A1A1A;
+  --pinaka-gold: #C6A15B;
+  --pinaka-gold-hover: #B08B45;
+  --pinaka-gold-light: #DFC285;
+  --pinaka-white: #FFFFFF;
+  --pinaka-offwhite: #F4F1EA;
+
+  --background: #F4F1EA;
+  --foreground: #101010;
   --surface: #FFFFFF;
-  --primary: #0D3B36;
-  --primary-hover: #14534C;
-  --gold: #C9A227;
-  --gold-light: #E6C75A;
-  --border-subtle: rgba(13, 59, 54, 0.12);
+  --muted: #525252;
+  --border-subtle: rgba(16, 16, 16, 0.1);
+  --border-gold: rgba(198, 161, 91, 0.35);
 
   /* Logo tokens */
-  --logo-mark-start: #0D3B36;
-  --logo-mark-end: #14534C;
-  --logo-text-start: #0D3B36;
-  --logo-text-end: #0F1F1C;
-  --logo-subtext: #526662;
+  --logo-mark-start: #101010;
+  --logo-mark-end: #262626;
+  --logo-text-start: #101010;
+  --logo-text-end: #1A1A1A;
+  --logo-subtext: #525252;
 }
 
 [data-theme="dark"] {
-  --background: #09090b;
-  --foreground: #ffffff;
-  --surface: #141417;
-  --primary: #D4AF37;
-  --primary-hover: #e8c755;
-  --gold: #D4AF37;
-  --gold-light: #FFDF73;
-  --border-subtle: rgba(212, 175, 55, 0.16);
+  --pinaka-black: #101010;
+  --pinaka-charcoal: #181818;
+  --pinaka-gold: #C6A15B;
+  --pinaka-gold-hover: #DFC285;
+  --pinaka-gold-light: #E8D2A0;
+  --pinaka-white: #FFFFFF;
+  --pinaka-offwhite: #F4F1EA;
+
+  --background: #101010;
+  --foreground: #FFFFFF;
+  --surface: #181818;
+  --muted: #A3A3A3;
+  --border-subtle: rgba(198, 161, 91, 0.18);
+  --border-gold: rgba(198, 161, 91, 0.45);
 
   /* Logo tokens */
-  --logo-mark-start: #FFDF73;
-  --logo-mark-end: #D4AF37;
+  --logo-mark-start: #DFC285;
+  --logo-mark-end: #C6A15B;
   --logo-text-start: #FFFFFF;
-  --logo-text-end: #E4E4E7;
-  --logo-subtext: #a1a1aa;
+  --logo-text-end: #F4F1EA;
+  --logo-subtext: #A3A3A3;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-matte-black: #101010;
+  --color-metallic-gold: #C6A15B;
+  --color-gold-hover: #B08B45;
+  --color-gold-light: #DFC285;
+  --color-off-white: #F4F1EA;
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
 }
 
 html {
@@ -52,188 +78,101 @@ html {
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
 }
 
-[data-theme="dark"] body {
-  background-image:
-    radial-gradient(circle at 15% 50%, rgba(212, 175, 55, 0.07), transparent 28%),
-    radial-gradient(circle at 85% 30%, rgba(212, 175, 55, 0.05), transparent 28%);
+.font-display {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
 }
 
-.premium-gradient-text {
-  background: linear-gradient(135deg, #0D3B36 0%, #1B6B62 60%, #C9A227 100%);
+/* Reusable Corporate Design System Utilities */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #DFC285 0%, #C6A15B 55%, #9E7B3A 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   color: transparent;
 }
 
-[data-theme="dark"] .premium-gradient-text {
-  background: linear-gradient(135deg, #FFDF73 0%, #D4AF37 50%, #997A15 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  color: transparent;
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #C6A15B 50%, transparent 100%);
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #C6A15B;
+  color: #101010;
+  font-weight: 700;
+  border-radius: 0.75rem;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-gold:hover {
+  background-color: #DFC285;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(198, 161, 91, 0.25);
+}
+
+.btn-matte {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #101010;
+  color: #FFFFFF;
+  font-weight: 700;
+  border: 1px solid rgba(198, 161, 91, 0.4);
+  border-radius: 0.75rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-matte:hover {
+  background-color: #1F1F1F;
+  border-color: #C6A15B;
+  transform: translateY(-1px);
+}
+
+.card-corporate {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(16, 16, 16, 0.08);
+  border-radius: 1.25rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.card-corporate:hover {
+  border-color: rgba(198, 161, 91, 0.55);
+  box-shadow: 0 14px 36px rgba(16, 16, 16, 0.06);
 }
 
 /* ==========================================================================
-   DARK THEME (Obsidian Black & Metallic Gold — Healing Milestones Style)
-   Activated via Firebase Remote Config: site_theme = "dark"
+   DARK THEME COMPATIBILITY LAYER (Firebase Remote Config: site_theme="dark")
    ========================================================================== */
 
+[data-theme="dark"] .bg-\[\#F4F1EA\],
 [data-theme="dark"] .bg-\[\#FAFAF8\],
-[data-theme="dark"] .bg-\[\#FAFAF8\]\/95 {
-  background-color: #09090b !important;
-}
-
-[data-theme="dark"] header.bg-\[\#FAFAF8\]\/95 {
-  background-color: rgba(9, 9, 11, 0.92) !important;
-}
-
 [data-theme="dark"] .bg-\[\#F3F4F0\] {
-  background-color: #09090b !important;
+  background-color: #101010 !important;
 }
 
 [data-theme="dark"] .bg-white,
-[data-theme="dark"] .bg-white\/95 {
-  background-color: #141417 !important;
+[data-theme="dark"] .card-corporate {
+  background-color: #181818 !important;
+  border-color: rgba(198, 161, 91, 0.18) !important;
 }
 
-[data-theme="dark"] section.bg-white {
-  background-color: #0e0e11 !important;
-}
-
-[data-theme="dark"] .bg-\[\#0D3B36\] {
-  background-color: #0e0e11 !important;
-}
-
-[data-theme="dark"] footer.bg-\[\#0D3B36\] {
-  background-color: #050507 !important;
-}
-
-[data-theme="dark"] .bg-\[\#0D3B36\]\/5,
-[data-theme="dark"] .bg-\[\#0D3B36\]\/8,
-[data-theme="dark"] .bg-\[\#0D3B36\]\/10,
-[data-theme="dark"] .bg-\[\#0D3B36\]\/12 {
-  background-color: rgba(212, 175, 55, 0.1) !important;
-}
-
-[data-theme="dark"] .bg-\[\#C9A227\]\/12 {
-  background-color: rgba(212, 175, 55, 0.14) !important;
-}
-
-[data-theme="dark"] .bg-\[\#E4EFEA\] {
-  background-color: #27272a !important;
-}
-
-/* Text colors */
+[data-theme="dark"] .text-\[\#101010\],
 [data-theme="dark"] .text-\[\#0F1F1C\] {
-  color: #ffffff !important;
+  color: #FFFFFF !important;
 }
 
-[data-theme="dark"] .text-slate-700,
-[data-theme="dark"] .text-slate-600 {
-  color: #a1a1aa !important;
-}
-
-[data-theme="dark"] .text-slate-500,
-[data-theme="dark"] .text-slate-400 {
-  color: #71717a !important;
-}
-
-[data-theme="dark"] .text-\[\#0D3B36\],
-[data-theme="dark"] .text-\[\#A67C1E\],
-[data-theme="dark"] .text-\[\#B88F1E\],
-[data-theme="dark"] .text-\[\#C9A227\] {
-  color: #D4AF37 !important;
-}
-
-[data-theme="dark"] .text-\[\#E6C75A\] {
-  color: #FFDF73 !important;
-}
-
-[data-theme="dark"] .text-emerald-100,
-[data-theme="dark"] .text-emerald-100\/80,
-[data-theme="dark"] .text-emerald-100\/75,
-[data-theme="dark"] .text-emerald-200\/75,
-[data-theme="dark"] .text-emerald-200\/70 {
-  color: #a1a1aa !important;
-}
-
-[data-theme="dark"] .hover\:text-\[\#0D3B36\]:hover,
-[data-theme="dark"] .hover\:text-\[\#B88F1E\]:hover,
-[data-theme="dark"] .hover\:text-\[\#E6C75A\]:hover {
-  color: #FFDF73 !important;
-}
-
-/* Primary emerald gradient buttons -> Metallic Gold buttons with black text */
-[data-theme="dark"] .from-\[\#0D3B36\].to-\[\#14534C\],
-[data-theme="dark"] .from-\[\#0D3B36\].to-\[\#1B6B62\] {
-  background-image: linear-gradient(to right, #D4AF37, #b89326) !important;
-}
-
-[data-theme="dark"] button.from-\[\#0D3B36\],
-[data-theme="dark"] a.from-\[\#0D3B36\] {
-  color: #09090b !important;
-  box-shadow: 0 4px 24px rgba(212, 175, 55, 0.3) !important;
-}
-
-[data-theme="dark"] button.from-\[\#0D3B36\] svg,
-[data-theme="dark"] a.from-\[\#0D3B36\] svg {
-  color: #09090b !important;
-}
-
-/* Gradient headline text & progress bars */
-[data-theme="dark"] .from-\[\#0D3B36\].via-\[\#14534C\].to-\[\#C9A227\],
-[data-theme="dark"] .from-\[\#0D3B36\].to-\[\#C9A227\] {
-  background-image: linear-gradient(to right, #FFDF73, #D4AF37, #b89326) !important;
-}
-
-/* Borders */
-[data-theme="dark"] .border-\[\#0D3B36\]\/10,
-[data-theme="dark"] .border-\[\#0D3B36\]\/12,
-[data-theme="dark"] .border-\[\#0D3B36\]\/15,
-[data-theme="dark"] .border-\[\#0D3B36\]\/20 {
-  border-color: rgba(212, 175, 55, 0.18) !important;
-}
-
-[data-theme="dark"] .border-\[\#0D3B36\] {
-  border-color: #D4AF37 !important;
-}
-
-/* Inputs & selects in dark mode */
-[data-theme="dark"] input,
-[data-theme="dark"] textarea,
-[data-theme="dark"] select {
-  background-color: #09090b !important;
-  color: #ffffff !important;
-  border-color: rgba(212, 175, 55, 0.22) !important;
-}
-
-[data-theme="dark"] option {
-  background-color: #09090b !important;
-  color: #ffffff !important;
-}
-
-/* India Map SVG states & Sector donut rings in dark mode */
-[data-theme="dark"] .rsm-geography {
-  fill: #1c1912 !important;
-  stroke: #D4AF37 !important;
-}
-
-[data-theme="dark"] .rsm-geography:hover {
-  fill: #D4AF37 !important;
-  stroke: #FFDF73 !important;
-}
-
-[data-theme="dark"] .text-\[\#E4EFEA\] {
-  color: #27272a !important;
-}
-
-/* Marquee edge fade masks in dark mode */
-[data-theme="dark"] .from-\[\#F3F4F0\] {
-  --tw-gradient-from: #09090b !important;
+[data-theme="dark"] .text-neutral-600,
+[data-theme="dark"] .text-slate-600,
+[data-theme="dark"] .text-slate-700 {
+  color: #A3A3A3 !important;
 }
 
 @keyframes marquee {

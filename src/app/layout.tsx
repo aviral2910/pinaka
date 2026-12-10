@@ -1,21 +1,58 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import ThemeProvider from "@/components/ThemeProvider";
+import { siteConfig } from "@/lib/siteConfig";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const playfairDisplay = Playfair_Display({
+  variable: "--font-display",
   subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Pinaka Advisory | Your Strategic Consulting Partner",
-  description: "End-to-end documentation support and consulting for government funding schemes, subsidies, tax benefits, startups, and MSMEs across India.",
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: `${siteConfig.name} | ${siteConfig.tagline}`,
+    template: `%s | ${siteConfig.shortName}`,
+  },
+  description:
+    "Complete business and financial advisory for startups, MSMEs, and entrepreneurs across India — government funding assistance, DPR & CMA preparation, startup fundraising, and compliance.",
+  keywords: [
+    "Pinaka Advisory LLP",
+    "MSME Advisory India",
+    "Government Funding Consultants",
+    "CGTMSE Loan Advisory",
+    "PMEGP Project Report",
+    "DPR and CMA Data Preparation",
+    "Startup India Funding Advisory",
+    "Business Registration Lucknow",
+  ],
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    title: `${siteConfig.name} | ${siteConfig.tagline}`,
+    description: siteConfig.positioning,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.name} | ${siteConfig.tagline}`,
+    description: siteConfig.positioning,
+  },
+  alternates: {
+    canonical: "/",
+  },
 };
 
 const themeInitScript = `
@@ -42,12 +79,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${plusJakartaSans.variable} ${playfairDisplay.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col font-sans bg-[#F4F1EA] text-[#101010] selection:bg-[#C6A15B] selection:text-[#101010]">
         <ThemeProvider />
         {children}
       </body>
