@@ -1,84 +1,84 @@
-"use client";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Building2,
+  FileCheck2,
+  FileSpreadsheet,
+  Landmark,
+  LineChart,
+  Rocket,
+} from "lucide-react";
+import { SERVICE_PILLARS } from "@/data/advisoryData";
 
-import { motion } from 'framer-motion';
-import { 
-  Building2, 
-  Landmark, 
-  FileCheck2, 
-  TrendingUp, 
-  Laptop,
-  ArrowRight
-} from 'lucide-react';
-import Link from 'next/link';
-
-const services = [
-  {
-    icon: <Landmark className="h-10 w-10" />,
-    title: "Government Funding",
-    description: "Assistance with MUDRA, CGTMSE, and startup-specific grants. We check eligibility, handle documentation, and process applications.",
-    color: "bg-blue-500/10 text-blue-400 border-blue-500/20 group-hover:bg-blue-500/20"
-  },
-  {
-    icon: <Building2 className="h-10 w-10" />,
-    title: "Business Registration",
-    description: "End-to-end support for incorporating Private Limited companies, LLPs, Partnerships, and OPCs efficiently.",
-    color: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20 group-hover:bg-emerald-500/20"
-  },
-  {
-    icon: <FileCheck2 className="h-10 w-10" />,
-    title: "Compliance & Filings",
-    description: "Post-registration compliance work, GST filing, and mandatory government filings to ensure businesses remain in good standing.",
-    color: "bg-purple-500/10 text-purple-400 border-purple-500/20 group-hover:bg-purple-500/20"
-  },
-  {
-    icon: <TrendingUp className="h-10 w-10" />,
-    title: "Strategic Consultancy",
-    description: "Beyond registrations, we offer guidance on business strategy to help startups and MSMEs scale their operations.",
-    color: "bg-orange-500/10 text-orange-400 border-orange-500/20 group-hover:bg-orange-500/20"
-  },
-  {
-    icon: <Laptop className="h-10 w-10" />,
-    title: "Digital Marketing",
-    description: "Digital marketing services, including social media management and development of professional websites or portfolios.",
-    color: "bg-pink-500/10 text-pink-400 border-pink-500/20 group-hover:bg-pink-500/20"
-  }
-];
+const ICONS = [Landmark, Rocket, Building2, FileSpreadsheet, FileCheck2, LineChart];
 
 export default function Services() {
   return (
-    <section id="services" className="scroll-mt-24 py-24 bg-[#080D18] relative">
+    <section id="services" className="py-24 bg-[#FFFFFF] border-b border-black/8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-20">
-          <h2 className="text-4xl sm:text-5xl font-black text-white mb-6">
-            Our Key Services
-          </h2>
-          <p className="text-xl text-gray-400 font-medium">
-            We simplify business complexities and help entrepreneurs navigate government-related processes.
-          </p>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9E7B3A] mb-3">
+              Our Advisory Verticals
+            </p>
+            <h2 className="font-black text-3xl sm:text-4xl lg:text-5xl font-bold text-[#101010] leading-tight">
+              Comprehensive Business &amp; Financial Advisory Services
+            </h2>
+          </div>
+          <Link
+            href="/services"
+            className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#101010] hover:text-[#9E7B3A] transition-colors shrink-0"
+          >
+            View All Services
+            <ArrowRight className="w-4 h-4 text-[#C6A15B]" />
+          </Link>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="group bg-[#0B1120] rounded-3xl p-8 shadow-sm hover:shadow-[0_0_30px_rgba(45,123,147,0.15)] border border-white/5 hover:border-white/10 transition-all duration-300 relative overflow-hidden"
-            >
-              <div className={`inline-flex p-4 rounded-2xl mb-6 border transition-all duration-300 group-hover:scale-110 ${service.color}`}>
-                {service.icon}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+          {SERVICE_PILLARS.map((service, idx) => {
+            const Icon = ICONS[idx] || Landmark;
+            return (
+              <div
+                key={service.id}
+                className="bg-white rounded-3xl border border-black/10 hover:border-[#C6A15B]/60 shadow-xs hover:shadow-xl transition-all duration-300 p-8 flex flex-col justify-between group"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="w-12 h-12 rounded-xl bg-[#101010] text-[#C6A15B] flex items-center justify-center group-hover:bg-[#C6A15B] group-hover:text-[#101010] transition-colors">
+                      <Icon className="w-6 h-6" />
+                    </div>
+                    <span className="text-xs font-bold tracking-[0.2em] text-neutral-400">
+                      0{idx + 1}
+                    </span>
+                  </div>
+
+                  <h3 className="font-black text-2xl font-bold text-[#101010] mb-3">
+                    {service.title}
+                  </h3>
+                  <p className="text-sm text-neutral-600 leading-relaxed mb-5">
+                    {service.summary}
+                  </p>
+
+                  <ul className="space-y-2 mb-7 border-t border-black/8 pt-5">
+                    {service.items.slice(0, 5).map((item) => (
+                      <li key={item} className="flex items-start gap-2.5 text-sm text-neutral-700">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#C6A15B] mt-2 shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <Link
+                  href={service.href}
+                  className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#101010] group-hover:text-[#9E7B3A] transition-colors pt-2"
+                >
+                  Explore Service
+                  <ArrowRight className="w-4 h-4 text-[#C6A15B] transition-transform group-hover:translate-x-1" />
+                </Link>
               </div>
-              <h3 className="text-2xl font-bold text-white mb-4">{service.title}</h3>
-              <p className="text-gray-400 mb-8 text-lg leading-relaxed">{service.description}</p>
-              
-              <Link href="#contact" className="inline-flex items-center gap-2 text-base font-bold text-blue-400 hover:text-blue-300 mt-auto transition-colors">
-                Know More
-                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </motion.div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

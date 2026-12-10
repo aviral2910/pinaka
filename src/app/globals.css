@@ -1,8 +1,31 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ==========================================================================
+   PINAKA ADVISORY LLP — MATTE BLACK (#101010) & METALLIC GOLD (#C6A15B)
+   Preserves the bold modern layout & full Remote Config Light/Dark support
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --background: #F4F1EA;
+  --foreground: #101010;
+  --surface: #FFFFFF;
+  --primary: #101010;
+  --primary-hover: #242424;
+  --gold: #C6A15B;
+  --gold-light: #DFC285;
+  --border-subtle: rgba(16, 16, 16, 0.1);
+}
+
+[data-theme="dark"] {
+  --background: #101010;
+  --foreground: #FFFFFF;
+  --surface: #181818;
+  --primary: #C6A15B;
+  --primary-hover: #DFC285;
+  --gold: #C6A15B;
+  --gold-light: #DFC285;
+  --border-subtle: rgba(198, 161, 91, 0.18);
 }
 
 @theme inline {
@@ -12,21 +35,169 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 html {
   scroll-behavior: smooth;
+  background-color: var(--background);
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+[data-theme="dark"] body {
+  background-image:
+    radial-gradient(circle at 15% 50%, rgba(198, 161, 91, 0.06), transparent 28%),
+    radial-gradient(circle at 85% 30%, rgba(198, 161, 91, 0.04), transparent 28%);
+}
+
+/* ==========================================================================
+   COMPLETE DARK MODE LAYER (Firebase Remote Config: site_theme = "dark")
+   ========================================================================== */
+
+[data-theme="dark"] .bg-\[\#F4F1EA\],
+[data-theme="dark"] .bg-\[\#F4F1EA\]\/70,
+[data-theme="dark"] .bg-\[\#F4F1EA\]\/60,
+[data-theme="dark"] .bg-\[\#F4F1EA\]\/55,
+[data-theme="dark"] .bg-\[\#FAFAF8\],
+[data-theme="dark"] .bg-\[\#FAFAF8\]\/95,
+[data-theme="dark"] .bg-\[\#F3F4F0\] {
+  background-color: #101010 !important;
+}
+
+[data-theme="dark"] .bg-white,
+[data-theme="dark"] .bg-\[\#FFFFFF\],
+[data-theme="dark"] .bg-white\/95 {
+  background-color: #181818 !important;
+}
+
+[data-theme="dark"] section.bg-white,
+[data-theme="dark"] section.bg-\[\#FFFFFF\] {
+  background-color: #141414 !important;
+}
+
+[data-theme="dark"] .bg-\[\#101010\]\/5,
+[data-theme="dark"] .bg-\[\#101010\]\/8,
+[data-theme="dark"] .bg-\[\#101010\]\/10,
+[data-theme="dark"] .bg-\[\#101010\]\/12 {
+  background-color: rgba(198, 161, 91, 0.12) !important;
+}
+
+[data-theme="dark"] .bg-\[\#EAE5D9\] {
+  background-color: #262626 !important;
+}
+
+/* Dark mode text */
+[data-theme="dark"] .text-\[\#101010\],
+[data-theme="dark"] .text-\[\#0F1F1C\] {
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .text-neutral-800,
+[data-theme="dark"] .text-neutral-700,
+[data-theme="dark"] .text-neutral-600,
+[data-theme="dark"] .text-slate-700,
+[data-theme="dark"] .text-slate-600 {
+  color: #A3A3A3 !important;
+}
+
+[data-theme="dark"] .text-neutral-500,
+[data-theme="dark"] .text-slate-500 {
+  color: #737373 !important;
+}
+
+[data-theme="dark"] .text-\[\#9E7B3A\],
+[data-theme="dark"] .text-\[\#B08B45\] {
+  color: #C6A15B !important;
+}
+
+[data-theme="dark"] .hover\:text-\[\#101010\]:hover,
+[data-theme="dark"] .hover\:text-\[\#9E7B3A\]:hover {
+  color: #DFC285 !important;
+}
+
+/* Dark mode borders */
+[data-theme="dark"] .border-black\/6,
+[data-theme="dark"] .border-black\/8,
+[data-theme="dark"] .border-black\/10,
+[data-theme="dark"] .border-black\/15,
+[data-theme="dark"] .border-\[\#101010\]\/10,
+[data-theme="dark"] .border-\[\#101010\]\/12,
+[data-theme="dark"] .border-\[\#101010\]\/15,
+[data-theme="dark"] .border-\[\#101010\]\/20 {
+  border-color: rgba(198, 161, 91, 0.2) !important;
+}
+
+[data-theme="dark"] .border-\[\#101010\] {
+  border-color: #C6A15B !important;
+}
+
+/* Dark mode buttons: Matte Black buttons/links flip cleanly to Metallic Gold with Matte Black text */
+[data-theme="dark"] button.bg-\[\#101010\].text-white,
+[data-theme="dark"] a.bg-\[\#101010\].text-white,
+[data-theme="dark"] button.from-\[\#101010\].to-\[\#242424\],
+[data-theme="dark"] a.from-\[\#101010\].to-\[\#242424\] {
+  background-image: linear-gradient(to right, #C6A15B, #B08B45) !important;
+  background-color: #C6A15B !important;
+  color: #101010 !important;
+}
+
+[data-theme="dark"] button.bg-\[\#101010\].text-white svg,
+[data-theme="dark"] a.bg-\[\#101010\].text-white svg,
+[data-theme="dark"] button.from-\[\#101010\].to-\[\#242424\] svg,
+[data-theme="dark"] a.from-\[\#101010\].to-\[\#242424\] svg {
+  color: #101010 !important;
+}
+
+/* Keep dark showcase sections / headers / footers / panels Matte Black in dark mode */
+[data-theme="dark"] header.bg-\[\#101010\]\/95,
+[data-theme="dark"] section.bg-\[\#101010\],
+[data-theme="dark"] footer.bg-\[\#101010\],
+[data-theme="dark"] div.bg-\[\#101010\] {
+  background-image: none !important;
+  background-color: #101010 !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] header.bg-\[\#101010\]\/95 svg,
+[data-theme="dark"] section.bg-\[\#101010\] svg,
+[data-theme="dark"] footer.bg-\[\#101010\] svg,
+[data-theme="dark"] div.bg-\[\#101010\] svg {
+  color: inherit;
+}
+
+/* Dark mode inputs & selects */
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  background-color: #101010 !important;
+  color: #FFFFFF !important;
+  border-color: rgba(198, 161, 91, 0.25) !important;
+}
+
+[data-theme="dark"] option {
+  background-color: #101010 !important;
+  color: #FFFFFF !important;
+}
+
+/* Dark mode India Map & Donut rings */
+[data-theme="dark"] .rsm-geography {
+  fill: #1f1b13 !important;
+  stroke: #C6A15B !important;
+}
+
+[data-theme="dark"] .rsm-geography:hover {
+  fill: #C6A15B !important;
+  stroke: #DFC285 !important;
+}
+
+[data-theme="dark"] .text-\[\#EAE5D9\] {
+  color: #262626 !important;
+}
+
+[data-theme="dark"] .from-\[\#F4F1EA\] {
+  --tw-gradient-from: #101010 !important;
 }
 
 @keyframes marquee {

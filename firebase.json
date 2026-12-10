@@ -4,8 +4,12 @@
     "cleanUrls": true,
     "ignore": [
       "firebase.json",
+      "remote_config.json",
       "**/.*",
       "**/node_modules/**"
     ]
+  },
+  "remoteconfig": {
+    "template": "remote_config.json"
   }
 }

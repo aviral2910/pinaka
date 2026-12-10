@@ -1,73 +1,102 @@
-"use client";
-
-import { motion } from 'framer-motion';
-import { Target, Users2, ShieldCheck, Zap } from 'lucide-react';
+import Link from "next/link";
+import { ArrowRight, CheckCircle2, Compass, FileSpreadsheet, Handshake } from "lucide-react";
 
 export default function About() {
   return (
-    <section id="about" className="scroll-mt-24 py-24 bg-[#0B1120] relative border-t border-white/5">
+    <section id="about" className="py-24 bg-[#F4F1EA] border-b border-black/8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-4xl sm:text-5xl font-black text-white mb-6 leading-tight">
-              Why Choose <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Pinaka Advisory?</span>
+        <div className="grid lg:grid-cols-12 gap-14 items-center">
+          {/* Left Narrative */}
+          <div className="lg:col-span-6">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9E7B3A] mb-3">
+              About Pinaka Advisory LLP
+            </p>
+            <h2 className="font-black text-3xl sm:text-4xl lg:text-5xl font-bold text-[#101010] leading-tight mb-6">
+              Structured Financial &amp; Business Advisory Built on Clarity
             </h2>
-            <p className="text-xl text-gray-400 mb-8 leading-relaxed font-medium">
-              We act as the 'Pinaka' for your business success. We navigate the complex landscape of government regulations, schemes, and business strategy so you can focus on growing your business.
+            <p className="text-base sm:text-lg text-neutral-700 leading-relaxed mb-5">
+              Pinaka Advisory LLP is a dedicated business and financial advisory firm serving
+              startups, MSMEs, and entrepreneurs across India. We bridge the gap between ambitious
+              business plans and bank-ready execution.
+            </p>
+            <p className="text-base text-neutral-600 leading-relaxed mb-8">
+              Many promising businesses struggle with funding not because their idea lacks merit,
+              but because of fragmented documentation, misaligned scheme selection, or incomplete
+              financial projections. Our team brings institutional discipline to every DPR, CMA
+              workbook, compliance filing, and bank interaction.
             </p>
 
-            <div className="space-y-6">
+            <div className="space-y-3 mb-8">
               {[
-                { icon: <ShieldCheck />, title: "100% Transparent Process", desc: "No hidden costs. Full clarity on fees and timelines." },
-                { icon: <Zap />, title: "Fast & Hassle-Free", desc: "We cut through the red tape for quick approvals and registrations." },
-                { icon: <Users2 />, title: "Expert Advisory Team", desc: "Professionals with years of experience in MSME growth." }
-              ].map((item, index) => (
-                <div key={index} className="flex items-start gap-5 p-4 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors border border-white/5 hover:border-white/10">
-                  <div className="bg-blue-500/20 p-3 rounded-xl text-blue-400 shrink-0">
-                    {item.icon}
-                  </div>
-                  <div>
-                    <h4 className="text-lg font-bold text-gray-100">{item.title}</h4>
-                    <p className="text-gray-400 mt-1">{item.desc}</p>
-                  </div>
+                "Honest eligibility evaluation before you commit time or capital",
+                "Bank-standard DPR, CMA Data, DSCR, Cash Flow & Break-even modelling",
+                "Dedicated coordination from initial consultation through disbursement paperwork",
+              ].map((point) => (
+                <div key={point} className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-[#C6A15B] shrink-0 mt-0.5" />
+                  <span className="text-sm sm:text-base font-medium text-[#101010]">{point}</span>
                 </div>
               ))}
             </div>
-          </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="grid grid-cols-2 gap-6"
-          >
-            <div className="space-y-6 pt-12">
-              <div className="bg-[#111827] p-8 rounded-3xl border border-white/5 text-center hover:border-white/10 transition-all shadow-lg">
-                <div className="text-4xl font-black text-blue-400 mb-2">500+</div>
-                <p className="text-gray-400 font-bold">Startups Registered</p>
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#101010] hover:text-[#9E7B3A] transition-colors group"
+            >
+              Learn More About Our Practice
+              <ArrowRight className="w-4 h-4 text-[#C6A15B] transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+
+          {/* Right Structured Pillars Grid */}
+          <div className="lg:col-span-6 grid sm:grid-cols-2 gap-6">
+            <div className="bg-white rounded-3xl border border-black/10 hover:border-[#C6A15B]/60 shadow-xs hover:shadow-xl transition-all duration-300 p-7">
+              <div className="w-11 h-11 rounded-xl bg-[#101010] text-[#C6A15B] flex items-center justify-center mb-5">
+                <Compass className="w-5 h-5" />
               </div>
-              <div className="bg-gradient-to-br from-[#2D7B93] to-[#1E527D] p-8 rounded-3xl text-white text-center shadow-xl shadow-blue-900/20 border border-blue-400/20">
-                <div className="text-4xl font-black mb-2 text-[#E3CFA1]">₹50Cr+</div>
-                <p className="font-bold opacity-90 text-blue-100">Funding Facilitated</p>
+              <h3 className="font-black text-xl font-bold text-[#101010] mb-2">
+                Strategic Positioning
+              </h3>
+              <p className="text-sm text-neutral-600 leading-relaxed">
+                Aligning your entity structure, capital requirement, and scheme eligibility with
+                realistic lender expectations.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-3xl border border-black/10 hover:border-[#C6A15B]/60 shadow-xs hover:shadow-xl transition-all duration-300 p-7">
+              <div className="w-11 h-11 rounded-xl bg-[#101010] text-[#C6A15B] flex items-center justify-center mb-5">
+                <FileSpreadsheet className="w-5 h-5" />
+              </div>
+              <h3 className="font-black text-xl font-bold text-[#101010] mb-2">
+                Financial Precision
+              </h3>
+              <p className="text-sm text-neutral-600 leading-relaxed">
+                Every Detailed Project Report and CMA Data sheet is built to withstand bank credit
+                appraisal scrutiny.
+              </p>
+            </div>
+
+            <div className="sm:col-span-2 bg-[#101010] text-white rounded-2xl p-8 border border-[#C6A15B]/30">
+              <div className="flex items-start gap-4">
+                <div className="w-11 h-11 rounded-xl bg-[#C6A15B]/15 border border-[#C6A15B]/35 text-[#C6A15B] flex items-center justify-center shrink-0">
+                  <Handshake className="w-5 h-5" />
+                </div>
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#C6A15B] mb-1">
+                    Our Core Commitment
+                  </p>
+                  <h3 className="font-black text-2xl font-bold text-white mb-2">
+                    Complete Advisory — Not Just Scheme Information
+                  </h3>
+                  <p className="text-sm text-neutral-400 leading-relaxed">
+                    We stand beside founders and MSME owners through documentation, submission,
+                    bank queries, and sanction formalities — with complete transparency and zero
+                    unrealistic promises.
+                  </p>
+                </div>
               </div>
             </div>
-            <div className="space-y-6">
-              <div className="bg-[#111827] p-8 rounded-3xl border border-white/5 text-center hover:border-white/10 transition-all shadow-lg">
-                <div className="text-4xl font-black text-emerald-400 mb-2">99%</div>
-                <p className="text-gray-400 font-bold">Success Rate</p>
-              </div>
-              <div className="bg-[#111827] p-8 rounded-3xl border border-white/5 text-center hover:border-white/10 transition-all shadow-lg">
-                <div className="text-4xl font-black text-blue-400 mb-2">24/7</div>
-                <p className="text-gray-400 font-bold">Dedicated Support</p>
-              </div>
-            </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

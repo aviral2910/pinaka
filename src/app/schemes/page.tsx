@@ -26,18 +26,18 @@ export default function SchemesPage() {
 
   const getCategoryColor = (category: string) => {
     switch (category) {
-      case 'Loan': return 'text-emerald-400 bg-emerald-400/10 border-emerald-400/20';
-      case 'Grant': return 'text-blue-400 bg-blue-400/10 border-blue-400/20';
-      case 'Subsidy': return 'text-orange-400 bg-orange-400/10 border-orange-400/20';
-      case 'Equity': return 'text-purple-400 bg-purple-400/10 border-purple-400/20';
+      case 'Loan': return 'text-[#101010] bg-emerald-400/10 border-emerald-400/20';
+      case 'Grant': return 'text-[#101010] bg-blue-400/10 border-blue-400/20';
+      case 'Subsidy': return 'text-[#B88F1E] bg-orange-400/10 border-orange-400/20';
+      case 'Equity': return 'text-[#101010] bg-purple-400/10 border-purple-400/20';
       case 'Debt': return 'text-teal-400 bg-teal-400/10 border-teal-400/20';
       case 'Certificate': return 'text-pink-400 bg-pink-400/10 border-pink-400/20';
-      default: return 'text-gray-400 bg-gray-400/10 border-gray-400/20';
+      default: return 'text-slate-600 bg-gray-400/10 border-gray-400/20';
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#0B1120] text-white selection:bg-[#2D7B93] selection:text-white flex flex-col">
+    <div className="min-h-screen bg-[#F4F1EA] text-[#101010] selection:bg-[#101010] selection:text-white flex flex-col">
       <Navbar />
       
       <main className="flex-grow pt-24 pb-20">
@@ -45,7 +45,7 @@ export default function SchemesPage() {
         {/* Hero Section */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20 relative">
           
-          <Link href="/" className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors text-sm mb-6 mt-4">
+          <Link href="/" className="inline-flex items-center gap-2 text-slate-600 hover:text-[#101010] transition-colors text-sm mb-6 mt-4">
             <ArrowRight className="w-4 h-4 rotate-180" />
             Back to Home
           </Link>
@@ -54,22 +54,22 @@ export default function SchemesPage() {
             
             {/* Left Content */}
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#ff5722]/30 bg-[#ff5722]/10 text-[#ff5722] text-xs font-bold uppercase tracking-wider mb-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#101010]/20 bg-[#101010]/8 text-[#101010] text-xs font-bold uppercase tracking-wider mb-6">
                 Government Schemes
               </div>
               
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-6 leading-tight">
-                All Government <span className="text-[#ff5722]">Schemes & Programs</span>
+                All Government <span className="text-[#101010]">Schemes & Programs</span>
               </h1>
               
-              <p className="text-lg text-gray-400 mb-10 leading-relaxed font-medium">
+              <p className="text-lg text-slate-600 mb-10 leading-relaxed font-medium">
                 A complete guide to government funding schemes, subsidies, tax benefits and support programs for startups, MSMEs and entrepreneurs across India — explained in simple language, with end-to-end documentation support from Pinaka Advisory.
               </p>
               
               <div className="flex flex-wrap gap-4 mb-12">
                 <button 
                   onClick={() => window.dispatchEvent(new Event('open-eligibility'))}
-                  className="bg-[#ff5722] hover:bg-[#e64a19] text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 transition-colors"
+                  className="bg-gradient-to-r from-[#C6A15B] to-[#B08B45] hover:from-[#DFC285] hover:to-[#C6A15B] text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 transition-colors"
                 >
                   Check Your Eligibility <ArrowRight className="w-5 h-5" />
                 </button>
@@ -85,17 +85,17 @@ export default function SchemesPage() {
 
               {/* Stats */}
               <div className="grid grid-cols-3 gap-4">
-                <div className="bg-[#111827] border border-white/10 p-4 rounded-2xl">
-                  <div className="text-2xl font-black text-[#ff5722] mb-1">50+</div>
-                  <div className="text-xs text-gray-400 font-medium">Schemes Covered</div>
+                <div className="bg-white border border-[#101010]/15 p-4 rounded-2xl">
+                  <div className="text-2xl font-black text-[#101010] mb-1">DPR &amp; CMA</div>
+                  <div className="text-xs text-neutral-600 font-medium">Bank-Ready Packs</div>
                 </div>
-                <div className="bg-[#111827] border border-white/10 p-4 rounded-2xl">
-                  <div className="text-2xl font-black text-[#ff5722] mb-1">95%</div>
-                  <div className="text-xs text-gray-400 font-medium">Documentation Accuracy</div>
+                <div className="bg-white border border-[#101010]/15 p-4 rounded-2xl">
+                  <div className="text-2xl font-black text-[#101010] mb-1">7-Step</div>
+                  <div className="text-xs text-neutral-600 font-medium">End-to-End Support</div>
                 </div>
-                <div className="bg-[#111827] border border-white/10 p-4 rounded-2xl">
-                  <div className="text-2xl font-black text-[#ff5722] mb-1">20K+</div>
-                  <div className="text-xs text-gray-400 font-medium">Businesses Guided</div>
+                <div className="bg-white border border-[#101010]/15 p-4 rounded-2xl">
+                  <div className="text-2xl font-black text-[#101010] mb-1">Pan-India</div>
+                  <div className="text-xs text-neutral-600 font-medium">Advisory Desk</div>
                 </div>
               </div>
             </div>
@@ -109,7 +109,7 @@ export default function SchemesPage() {
         </div>
 
         {/* Separator */}
-        <div className="w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent mb-12"></div>
+        <div className="w-full h-px bg-gradient-to-r from-transparent via-[#0D3B36]/15 to-transparent mb-12"></div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
@@ -123,8 +123,8 @@ export default function SchemesPage() {
                   onClick={() => setActiveCategory(category)}
                   className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all border ${
                     activeCategory === category 
-                      ? 'bg-gradient-to-r from-[#2D7B93] to-[#1E527D] text-white border-transparent shadow-lg shadow-blue-900/20' 
-                      : 'bg-white/5 text-gray-400 border-white/10 hover:bg-white/10 hover:text-white'
+                      ? 'bg-gradient-to-r from-[#C6A15B] to-[#B08B45] text-white border-transparent shadow-lg shadow-black/20' 
+                      : 'bg-[#101010]/5 text-slate-600 border-[#101010]/15 hover:bg-[#101010]/10 hover:text-[#101010]'
                   }`}
                 >
                   {category}
@@ -135,14 +135,14 @@ export default function SchemesPage() {
             {/* Search Bar */}
             <div className="relative w-full lg:w-80">
               <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                <Search className="h-4 w-4 text-gray-500" />
+                <Search className="h-4 w-4 text-slate-500" />
               </div>
               <input
                 type="text"
                 placeholder="Search schemes..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 bg-[#111827] border border-white/10 rounded-full text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#2D7B93] focus:border-transparent transition-all"
+                className="w-full pl-10 pr-4 py-3 bg-white border border-[#101010]/15 rounded-full text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#C6A15B] focus:border-transparent transition-all"
               />
             </div>
           </div>
@@ -160,31 +160,31 @@ export default function SchemesPage() {
                   key={scheme.id}
                 >
                   <Link href={`/schemes/${scheme.slug}`} className="block h-full">
-                    <div className="bg-[#111827] border border-white/10 rounded-2xl p-6 h-full flex flex-col hover:border-[#2D7B93]/50 hover:bg-white/[0.03] transition-all group hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-900/10">
+                    <div className="bg-white border border-[#101010]/15 rounded-2xl p-6 h-full flex flex-col hover:border-[#101010] hover:bg-white/[0.03] transition-all group hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-900/10">
                       
                       {/* Avatar */}
-                      <div className={`w-12 h-12 rounded-full flex items-center justify-center text-sm font-bold mb-5 bg-gradient-to-br ${scheme.color} bg-opacity-20 text-white shadow-inner border border-white/10`}>
+                      <div className={`w-12 h-12 rounded-full flex items-center justify-center text-sm font-bold mb-5 bg-gradient-to-br ${scheme.color} bg-opacity-20 text-white shadow-inner border border-[#101010]/15`}>
                         {scheme.avatar}
                       </div>
 
                       {/* Content */}
-                      <h3 className="text-xl font-bold text-white mb-1 group-hover:text-[#2D7B93] transition-colors">
+                      <h3 className="text-xl font-bold text-[#101010] mb-1 group-hover:text-[#101010] transition-colors">
                         {scheme.shortName}
                       </h3>
-                      <p className="text-xs text-gray-500 mb-4 font-medium tracking-wide uppercase">
+                      <p className="text-xs text-slate-500 mb-4 font-medium tracking-wide uppercase">
                         {scheme.authority}
                       </p>
-                      <p className="text-sm text-gray-300 mb-8 flex-grow leading-relaxed">
+                      <p className="text-sm text-slate-700 mb-8 flex-grow leading-relaxed">
                         {scheme.tagline}
                       </p>
 
                       {/* Footer */}
-                      <div className="flex items-center justify-between mt-auto pt-4 border-t border-white/5">
+                      <div className="flex items-center justify-between mt-auto pt-4 border-t border-[#101010]/12">
                         <span className={`px-3 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider border ${getCategoryColor(scheme.category)}`}>
                           {scheme.category}
                         </span>
                         
-                        <div className="flex items-center gap-1.5 text-sm font-semibold text-gray-400 group-hover:text-[#2D7B93] transition-colors">
+                        <div className="flex items-center gap-1.5 text-sm font-semibold text-slate-600 group-hover:text-[#101010] transition-colors">
                           Know More
                           <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
                         </div>
@@ -198,10 +198,10 @@ export default function SchemesPage() {
 
             {filteredSchemes.length === 0 && (
               <div className="col-span-full py-20 text-center">
-                <p className="text-gray-400 text-lg">No schemes found matching your search.</p>
+                <p className="text-slate-600 text-lg">No schemes found matching your search.</p>
                 <button 
                   onClick={() => {setSearchQuery(""); setActiveCategory("All");}}
-                  className="mt-4 text-[#2D7B93] hover:text-white transition-colors"
+                  className="mt-4 text-[#101010] hover:text-[#101010] transition-colors"
                 >
                   Clear filters
                 </button>

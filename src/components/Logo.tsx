@@ -1,93 +1,111 @@
-export default function Logo({ className = "w-64 h-auto" }: { className?: string }) {
+export default function Logo({
+  className = "w-56 h-auto",
+  dark = false,
+}: {
+  className?: string;
+  dark?: boolean;
+}) {
+  const id = dark ? "dark" : "light";
   return (
-    <svg 
-      xmlns="http://www.w3.org/2000/svg" 
-      viewBox="0 0 800 250" 
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 680 150"
       className={className}
       fill="none"
+      role="img"
+      aria-label="Pinaka Advisory LLP"
     >
       <defs>
-        {/* Gradients to match the metallic/3D look from the image */}
-        <linearGradient id="blueGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#2D7B93" />
-          <stop offset="100%" stopColor="#1E527D" />
+        <linearGradient id={`gold-${id}`} x1="0" y1="0" x2="680" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#A6823F" />
+          <stop offset="50%" stopColor="#DFC285" />
+          <stop offset="100%" stopColor="#C6A15B" />
         </linearGradient>
-        <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#B39250" />
-          <stop offset="50%" stopColor="#E3CFA1" />
-          <stop offset="100%" stopColor="#A8813C" />
-        </linearGradient>
-        <linearGradient id="lightGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#FFFFFF" />
-          <stop offset="100%" stopColor="#E2E8F0" />
+        <linearGradient id={`goldV-${id}`} x1="0" y1="10" x2="0" y2="140" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#DFC285" />
+          <stop offset="55%" stopColor="#C6A15B" />
+          <stop offset="100%" stopColor="#9E7B3A" />
         </linearGradient>
       </defs>
 
-      {/* --- LEFT LOGO MARK (The stylized 'P') --- */}
-      <g transform="translate(10, 40) scale(1.2)">
-        {/* Main diagonal arrow line */}
-        <path 
-          d="M 20 120 L 80 40 L 95 40 L 105 20 L 70 30 L 85 40 L 30 115 Z" 
-          fill="url(#blueGradient)" 
+      {/* Sculpted Pinaka P + Growth Bars + Diagonal Golden Arrow Emblem */}
+      <g transform="translate(56, 75) scale(0.42)">
+        <path
+          d="M -98 -82 A 126 126 0 1 0 112 42"
+          fill="none"
+          stroke={`url(#goldV-${id})`}
+          strokeWidth="6"
+          strokeLinecap="round"
+          opacity="0.75"
         />
-        {/* The 'P' loop shape */}
-        <path 
-          d="M 60 70 C 90 40, 120 70, 95 105 C 80 125, 50 110, 60 90 L 50 100 C 40 130, 80 140, 110 110 C 130 80, 100 40, 70 60 Z" 
-          fill="url(#blueGradient)" 
+        <path
+          d="M -96 -108 L 18 -108 C 78 -108, 114 -76, 114 -32 C 114 -16, 108 -2, 98 10 L 64 -4 C 72 -12, 76 -22, 76 -32 C 76 -58, 54 -76, 14 -76 L -54 -76 L -54 34 L -96 64 Z"
+          fill={dark ? `url(#goldV-${id})` : "#101010"}
         />
-        <path 
-          d="M 10 90 L 30 70 L 45 70 L 55 50 L 20 60 L 35 70 L 20 85 Z" 
-          fill="url(#blueGradient)" 
+        <path
+          d="M 108 12 C 114 36, 94 74, 34 86 L 28 54 C 62 46, 76 28, 76 12 Z"
+          fill={`url(#goldV-${id})`}
         />
-        {/* Stand part */}
-        <rect x="50" y="110" width="15" height="30" fill="url(#blueGradient)" />
+        <path
+          d="M -52 54 L -26 39 L -26 98 L -52 98 Z"
+          fill={dark ? "#1A1A1A" : "#101010"}
+          stroke="#C6A15B"
+          strokeWidth="3.5"
+        />
+        <path
+          d="M -16 33 L 10 18 L 10 98 L -16 98 Z"
+          fill={dark ? "#1A1A1A" : "#101010"}
+          stroke="#C6A15B"
+          strokeWidth="3.5"
+        />
+        <path
+          d="M 20 12 L 46 -3 L 46 98 L 20 98 Z"
+          fill={dark ? "#1A1A1A" : "#101010"}
+          stroke="#C6A15B"
+          strokeWidth="3.5"
+        />
+        <path
+          d="M -126 106 Q -32 14, 152 -92 Q -16 32, -126 106 Z"
+          fill={dark ? "#DFC285" : "#C6A15B"}
+        />
+        <polygon points="168,-104 128,-90 148,-84 146,-64" fill={dark ? "#DFC285" : "#C6A15B"} />
       </g>
 
-      {/* --- RIGHT TEXT & BOW --- */}
-      <g transform="translate(230, 0)">
-        
-        {/* The Horizontal Arrow */}
-        <path 
-          d="M 30 105 L 340 105 L 340 100 L 360 107.5 L 340 115 L 340 110 L 30 110 Z" 
-          fill="url(#goldGradient)" 
-        />
-        {/* Tail feathers */}
-        <path d="M 0 100 L 30 100 L 20 107.5 L 30 115 L 0 115 L 10 107.5 Z" fill="url(#goldGradient)" />
-        
-        {/* The Bow */}
-        <path 
-          d="M 170 107.5 C 190 70, 200 40, 170 30 C 185 45, 180 80, 165 107.5 C 180 135, 185 170, 170 185 C 200 175, 190 145, 170 107.5 Z" 
-          fill="url(#goldGradient)" 
-        />
-        {/* Bow string (vertical line) */}
-        <line x1="170" y1="35" x2="170" y2="180" stroke="url(#goldGradient)" strokeWidth="3" />
-        <circle cx="170" cy="30" r="4" fill="url(#goldGradient)" />
-        <circle cx="170" cy="185" r="4" fill="url(#goldGradient)" />
-
-        {/* Text: PINAKA ADVISORY LLP */}
-        <text 
-          x="0" 
-          y="150" 
-          fontFamily="system-ui, -apple-system, sans-serif" 
-          fontWeight="900" 
-          fontSize="48" 
-          letterSpacing="-1"
+      {/* Wordmark */}
+      <g transform="translate(132, 74)">
+        <text
+          x="0"
+          y="0"
+          fontFamily="Georgia, Times New Roman, serif"
+          fontWeight="700"
+          fontSize="50"
+          letterSpacing="4"
+          fill={dark ? "#FFFFFF" : "#101010"}
         >
-          <tspan fill="url(#lightGradient)">PINAKA </tspan>
-          <tspan fill="url(#blueGradient)">ADVISORY LLP</tspan>
+          PINAKA
         </text>
-
-        {/* Subtext: YOUR STRATEGIC CONSULTING PARTNER */}
-        <text 
-          x="2" 
-          y="180" 
-          fontFamily="system-ui, -apple-system, sans-serif" 
-          fontWeight="700" 
-          fontSize="20" 
-          fill="#94a3b8"
-          letterSpacing="0.5"
+        <text
+          x="244"
+          y="0"
+          fontFamily="system-ui, -apple-system, sans-serif"
+          fontWeight="600"
+          fontSize="28"
+          letterSpacing="5"
+          fill={`url(#gold-${id})`}
         >
-          YOUR STRATEGIC CONSULTING PARTNER
+          ADVISORY LLP
+        </text>
+        <rect x="0" y="14" width="520" height="1.8" rx="0.9" fill={`url(#gold-${id})`} />
+        <text
+          x="0"
+          y="42"
+          fontFamily="system-ui, -apple-system, sans-serif"
+          fontWeight="600"
+          fontSize="14.5"
+          letterSpacing="4.5"
+          fill={dark ? "#A3A3A3" : "#525252"}
+        >
+          BUILDING BUSINESSES. ENABLING GROWTH.
         </text>
       </g>
     </svg>

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { schemesData, getSchemeBySlug } from '@/data/schemes';
 import Navbar from '@/components/Navbar';
@@ -11,6 +12,21 @@ export function generateStaticParams() {
   }));
 }
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const scheme = getSchemeBySlug(id);
+  if (!scheme) return { title: 'Scheme Not Found' };
+  return {
+    title: `${scheme.name} — Advisory & Documentation`,
+    description: scheme.overview,
+    alternates: { canonical: `/schemes/${scheme.slug}` },
+  };
+}
+
 export default async function SchemePage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = await params;
   const scheme = getSchemeBySlug(resolvedParams.id);
@@ -20,7 +36,7 @@ export default async function SchemePage({ params }: { params: Promise<{ id: str
   }
 
   return (
-    <div className="min-h-screen bg-[#0B1120] text-white selection:bg-[#2D7B93] selection:text-white flex flex-col">
+    <div className="min-h-screen bg-[#F4F1EA] text-[#101010] selection:bg-[#101010] selection:text-white flex flex-col">
       <Navbar />
       
       <main className="flex-grow pt-24 pb-20">

@@ -1,69 +1,126 @@
-import Link from 'next/link';
-import { Mail, Phone, MapPin, Globe } from 'lucide-react';
-import Logo from './Logo';
+import Link from "next/link";
+import { Mail, Phone, MapPin, Clock, MessageCircle } from "lucide-react";
+import Logo from "./Logo";
+import { siteConfig } from "@/lib/siteConfig";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#05080f] text-white pt-20 pb-10 border-t border-white/5">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          <div className="lg:col-span-1">
-            <Link href="/" className="inline-block mb-6 bg-white/5 p-4 rounded-2xl border border-white/10 backdrop-blur-sm">
-              <Logo className="w-56 h-auto" />
+    <footer className="bg-[#101010] text-white border-t border-[#C6A15B]/25">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-14 border-b border-white/10">
+          {/* Brand Column */}
+          <div className="lg:col-span-4">
+            <Link href="/" className="inline-block mb-5">
+              <Logo className="w-60 h-auto" dark />
             </Link>
-            <p className="text-gray-400 leading-relaxed mb-6">
-              Your trusted partner for business registration, government funding, and strategic MSME growth across India.
+            <p className="text-neutral-400 text-sm leading-relaxed mb-6 max-w-sm">
+              {siteConfig.positioning} End-to-end financial documentation, DPR preparation,
+              government scheme guidance, and bank coordination support across India.
             </p>
-            <div className="flex gap-4">
-              <a href="#" className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#2D7B93] hover:border-[#2D7B93] transition-all text-gray-400 hover:text-white"><Globe className="h-5 w-5" /></a>
-            </div>
+            <a
+              href={siteConfig.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#C6A15B]/15 border border-[#C6A15B]/35 text-[#DFC285] hover:bg-[#C6A15B] hover:text-[#101010] text-xs font-bold uppercase tracking-wider transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" />
+              WhatsApp Consultation
+            </a>
           </div>
-          
-          <div>
-            <h4 className="text-lg font-bold mb-6 text-gray-100 uppercase tracking-wider">Quick Links</h4>
-            <ul className="space-y-4">
-              <li><Link href="#about" className="text-gray-400 hover:text-blue-400 transition-colors">About Us</Link></li>
-              <li><Link href="#services" className="text-gray-400 hover:text-blue-400 transition-colors">Our Services</Link></li>
-              <li><Link href="#schemes" className="text-gray-400 hover:text-blue-400 transition-colors">Govt Schemes</Link></li>
-              <li><Link href="#contact" className="text-gray-400 hover:text-blue-400 transition-colors">Contact Us</Link></li>
+
+          {/* Advisory Services */}
+          <div className="lg:col-span-3">
+            <h4 className="text-xs font-bold uppercase tracking-[0.18em] text-[#C6A15B] mb-5">
+              Advisory Services
+            </h4>
+            <ul className="space-y-3">
+              {siteConfig.footerLinks.advisory.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-neutral-400 hover:text-white transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
-          
-          <div>
-            <h4 className="text-lg font-bold mb-6 text-gray-100 uppercase tracking-wider">Services</h4>
-            <ul className="space-y-4">
-              <li className="text-gray-400 hover:text-blue-400 transition-colors cursor-pointer">Business Registration</li>
-              <li className="text-gray-400 hover:text-blue-400 transition-colors cursor-pointer">MSME Loans & Funding</li>
-              <li className="text-gray-400 hover:text-blue-400 transition-colors cursor-pointer">GST & Compliance</li>
-              <li className="text-gray-400 hover:text-blue-400 transition-colors cursor-pointer">Startup Advisory</li>
+
+          {/* Company Links */}
+          <div className="lg:col-span-2">
+            <h4 className="text-xs font-bold uppercase tracking-[0.18em] text-[#C6A15B] mb-5">
+              Company
+            </h4>
+            <ul className="space-y-3">
+              {siteConfig.footerLinks.company.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-neutral-400 hover:text-white transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
-          
-          <div>
-            <h4 className="text-lg font-bold mb-6 text-gray-100 uppercase tracking-wider">Contact Info</h4>
-            <ul className="space-y-4">
-              <li className="flex items-start gap-3 text-gray-400">
-                <MapPin className="h-5 w-5 text-blue-400 shrink-0 mt-1" />
-                <span>PLOT NO 3 khasra 1896 kanha nagar<br />KALLI PASCHIM LUCKNOW UP 226014, INDIA</span>
+
+          {/* Contact Column */}
+          <div className="lg:col-span-3">
+            <h4 className="text-xs font-bold uppercase tracking-[0.18em] text-[#C6A15B] mb-5">
+              Office & Contact
+            </h4>
+            <ul className="space-y-4 text-sm text-neutral-400">
+              <li className="flex items-start gap-3">
+                <MapPin className="w-4 h-4 text-[#C6A15B] shrink-0 mt-1" />
+                <span>
+                  {siteConfig.address.line1}
+                  <br />
+                  {siteConfig.address.line2}
+                </span>
               </li>
-              <li className="flex items-center gap-3 text-gray-400">
-                <Phone className="h-5 w-5 text-blue-400 shrink-0" />
-                <span>+91 8796670959</span>
+              <li className="flex items-center gap-3">
+                <Phone className="w-4 h-4 text-[#C6A15B] shrink-0" />
+                <a href={`tel:${siteConfig.phoneRaw}`} className="hover:text-white transition-colors">
+                  {siteConfig.phone}
+                </a>
               </li>
-              <li className="flex items-center gap-3 text-gray-400">
-                <Mail className="h-5 w-5 text-blue-400 shrink-0" />
-                <span>consult@pinakaadvisory.com</span>
+              <li className="flex items-center gap-3">
+                <Mail className="w-4 h-4 text-[#C6A15B] shrink-0" />
+                <a href={`mailto:${siteConfig.email}`} className="hover:text-white transition-colors">
+                  {siteConfig.email}
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <Clock className="w-4 h-4 text-[#C6A15B] shrink-0" />
+                <span>{siteConfig.workingHours}</span>
               </li>
             </ul>
           </div>
         </div>
-        
-        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
-          <p>© {new Date().getFullYear()} Pinaka Advisory LLP. All rights reserved.</p>
+
+        {/* Mandatory Advisory & Bank Approval Disclaimer */}
+        <div className="py-6 border-b border-white/10">
+          <p className="text-xs text-neutral-500 leading-relaxed">
+            <strong className="text-neutral-400">Advisory Disclaimer:</strong>{" "}
+            {siteConfig.disclaimer}
+          </p>
+        </div>
+
+        {/* Bottom Copyright Bar */}
+        <div className="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-neutral-500">
+          <p>© {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>
           <div className="flex flex-wrap justify-center gap-6">
-            <Link href="/privacy-policy" className="hover:text-blue-400 transition-colors">Privacy Policy</Link>
-            <Link href="/terms-conditions" className="hover:text-blue-400 transition-colors">Terms of Service</Link>
-            <Link href="/refund-policy" className="hover:text-blue-400 transition-colors">Refund Policy</Link>
+            {siteConfig.footerLinks.legal.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="hover:text-[#C6A15B] transition-colors"
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
         </div>
       </div>
