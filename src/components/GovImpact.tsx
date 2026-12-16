@@ -9,19 +9,19 @@ import indiaTopoJson from "../data/india-states.json";
 const TOP_STATS = [
   {
     id: 1,
-    value: "4.77+",
+    value: "6+",
     unit: "Crore",
     label: "MSMEs Registered",
-    sublabel: "On Udyam Portal",
+    sublabel: "On Udyam Portal (Govt. of India)",
     icon: Building2,
     color: "from-[#101010] to-[#3A3A3A]"
   },
   {
     id: 2,
-    value: "₹50",
-    unit: "K+ Cr",
-    label: "Credit Facilitated",
-    sublabel: "Since 2020",
+    value: "₹28+",
+    unit: "Lakh Cr",
+    label: "Credit Sanctioned",
+    sublabel: "Under PM Mudra Yojana & Credit Schemes",
     icon: TrendingUp,
     color: "from-[#101010] to-[#C6A15B]"
   },
@@ -30,28 +30,28 @@ const TOP_STATS = [
     value: "100%",
     unit: "",
     label: "Digital Process",
-    sublabel: "Paperless & Transparent",
+    sublabel: "Paperless & Transparent Filing",
     icon: ShieldCheck,
     color: "from-[#101010] to-[#3A3A3A]"
   },
   {
     id: 4,
-    value: "1.2+",
+    value: "1.5+",
     unit: "Lakh",
     label: "Startups Recognized",
-    sublabel: "By DPIIT",
+    sublabel: "By DPIIT (Govt. of India)",
     icon: Users,
     color: "from-[#101010] to-[#C6A15B]"
   }
 ];
 
 const MARQUEE_ITEMS = [
-  "₹4.14L Cr MUDRA loans",
+  "₹28+ Lakh Cr Credit Sanctioned",
   "₹7,593 Cr SRI Fund invested",
   "200+ RAMP proposals approved",
   "20.5% Women-owned MSMEs",
-  "4.77+ Cr MSMEs on Udyam",
-  "1.2+ Lakh Startups Recognized",
+  "6+ Cr MSMEs on Udyam",
+  "1.5+ Lakh Startups Recognized",
   "100% Digital Process"
 ];
 
@@ -127,7 +127,7 @@ export default function GovImpact() {
             transition={{ delay: 0.2 }}
             className="text-xl text-slate-600"
           >
-            4.77 crore MSMEs registered on the Udyam portal, transforming India's economic landscape.
+            Supporting businesses across India&apos;s rapidly expanding MSME, credit, and startup ecosystem through expert advisory and registration support.
           </motion.p>
         </div>
 
