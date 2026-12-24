@@ -111,83 +111,84 @@ export default function EligibilityPopup() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="bg-white border border-[#101010]/15 rounded-3xl shadow-2xl relative w-full max-w-6xl overflow-hidden z-10 flex flex-col lg:flex-row max-h-[90vh] overflow-y-auto"
+            className="bg-white border border-[#101010]/15 rounded-3xl shadow-2xl relative w-full max-w-6xl z-10 flex flex-col lg:flex-row max-h-[92vh] overflow-y-auto lg:overflow-hidden"
           >
-            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#0D3B36] via-[#C6A15B] to-[#0D3B36] z-20"></div>
+            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#101010] via-[#C6A15B] to-[#101010] z-30"></div>
             
             <button
               onClick={closePopup}
-              className="absolute top-4 right-4 text-slate-500 hover:text-[#101010] transition-colors bg-[#101010]/5 p-2 rounded-full hover:bg-[#101010]/10 z-20"
+              aria-label="Close popup"
+              className="absolute top-4 right-4 text-slate-500 hover:text-[#101010] transition-colors bg-[#101010]/5 p-2 rounded-full hover:bg-[#101010]/10 z-30 cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
 
             {/* Left Column - Information */}
-            <div className="lg:w-2/5 p-8 lg:p-12 bg-[#101010] text-white flex flex-col justify-between relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-[#C6A15B]/10 rounded-full blur-3xl"></div>
+            <div className="lg:w-2/5 p-6 lg:p-8 bg-[#101010] text-white flex flex-col justify-between relative lg:overflow-y-auto shrink-0">
+              <div className="absolute top-0 right-0 w-64 h-64 bg-[#C6A15B]/10 rounded-full blur-3xl pointer-events-none"></div>
               
               <div className="relative z-10">
-                <div className="inline-block bg-white/10 text-[#DFC285] font-medium px-4 py-1.5 rounded-full text-sm mb-6 border border-[#DFC285]/30">
+                <div className="inline-block bg-white/10 text-[#DFC285] font-medium px-3.5 py-1 rounded-full text-xs mb-4 border border-[#DFC285]/30">
                   Pinaka - Your Success Partner!
                 </div>
                 
-                <h2 className="text-3xl sm:text-4xl font-black text-white mb-4 leading-tight">
+                <h2 className="text-2xl sm:text-3xl font-black text-white mb-3 leading-tight">
                   Everything Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#DFC285] to-[#C6A15B]">Business Needs</span>
                 </h2>
                 
-                <p className="text-neutral-300 mb-8 leading-relaxed text-sm sm:text-base">
+                <p className="text-neutral-300 mb-5 leading-relaxed text-sm">
                   Share your details and our experts will map the right services, government-backed schemes and growth strategy for your business.
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
-                  <div className="bg-white/5 border border-[#C6A15B]/15 rounded-2xl p-4 flex flex-col">
-                    <IndianRupee className="h-6 w-6 text-[#C6A15B] mb-3" />
-                    <h4 className="text-white font-bold text-sm mb-1">Funding & Loans</h4>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                  <div className="bg-white/5 border border-[#C6A15B]/15 rounded-2xl p-3.5 flex flex-col">
+                    <IndianRupee className="h-5 w-5 text-[#C6A15B] mb-2" />
+                    <h4 className="text-white font-bold text-sm mb-0.5">Funding & Loans</h4>
                     <p className="text-neutral-400 text-xs">CGTMSE, MUDRA, PMEGP & more</p>
                   </div>
-                  <div className="bg-white/5 border border-[#C6A15B]/15 rounded-2xl p-4 flex flex-col">
-                    <Award className="h-6 w-6 text-[#FFDF73] mb-3" />
-                    <h4 className="text-white font-bold text-sm mb-1">Certifications</h4>
+                  <div className="bg-white/5 border border-[#C6A15B]/15 rounded-2xl p-3.5 flex flex-col">
+                    <Award className="h-5 w-5 text-[#DFC285] mb-2" />
+                    <h4 className="text-white font-bold text-sm mb-0.5">Certifications</h4>
                     <p className="text-neutral-400 text-xs">DPIIT, Udyam, ZED, ISO</p>
                   </div>
-                  <div className="bg-white/5 border border-[#C6A15B]/15 rounded-2xl p-4 flex flex-col">
-                    <FileCheck className="h-6 w-6 text-[#C6A15B] mb-3" />
-                    <h4 className="text-white font-bold text-sm mb-1">Registration</h4>
+                  <div className="bg-white/5 border border-[#C6A15B]/15 rounded-2xl p-3.5 flex flex-col">
+                    <FileCheck className="h-5 w-5 text-[#C6A15B] mb-2" />
+                    <h4 className="text-white font-bold text-sm mb-0.5">Registration</h4>
                     <p className="text-neutral-400 text-xs">Pvt Ltd, LLP, OPC & more</p>
                   </div>
-                  <div className="bg-white/5 border border-[#C6A15B]/15 rounded-2xl p-4 flex flex-col">
-                    <Scale className="h-6 w-6 text-[#C6A15B] mb-3" />
-                    <h4 className="text-white font-bold text-sm mb-1">Legal & Compliance</h4>
+                  <div className="bg-white/5 border border-[#C6A15B]/15 rounded-2xl p-3.5 flex flex-col">
+                    <Scale className="h-5 w-5 text-[#C6A15B] mb-2" />
+                    <h4 className="text-white font-bold text-sm mb-0.5">Legal & Compliance</h4>
                     <p className="text-neutral-400 text-xs">GST, ROC, trademark & tax</p>
                   </div>
                 </div>
               </div>
 
-              <div className="relative z-10 pt-6 border-t border-[#101010]/15 grid grid-cols-3 gap-2 text-center">
+              <div className="relative z-10 pt-4 border-t border-white/10 grid grid-cols-3 gap-2 text-center">
                 <div>
-                  <div className="text-xl sm:text-2xl font-black text-white">7-Step</div>
-                  <div className="text-xs text-neutral-400 mt-1">End-to-End Support</div>
+                  <div className="text-lg sm:text-xl font-black text-white">7-Step</div>
+                  <div className="text-xs text-neutral-400 mt-0.5">End-to-End Support</div>
                 </div>
                 <div className="border-x border-[#C6A15B]/20">
-                  <div className="text-xl sm:text-2xl font-black text-white">100%</div>
-                  <div className="text-xs text-neutral-400 mt-1">Online Process</div>
+                  <div className="text-lg sm:text-xl font-black text-white">100%</div>
+                  <div className="text-xs text-neutral-400 mt-0.5">Online Process</div>
                 </div>
                 <div>
-                  <div className="text-xl sm:text-2xl font-black text-white">24 hrs</div>
-                  <div className="text-xs text-neutral-400 mt-1">Response Time</div>
+                  <div className="text-lg sm:text-xl font-black text-white">24 hrs</div>
+                  <div className="text-xs text-neutral-400 mt-0.5">Response Time</div>
                 </div>
               </div>
             </div>
 
             {/* Right Column - Form */}
-            <div className="lg:w-3/5 p-8 lg:p-12 bg-white text-[#101010] relative z-10">
-              <h3 className="text-2xl font-bold text-[#101010] mb-2">Start Your Application</h3>
-              <p className="text-slate-600 text-sm mb-8">Fill in your details and we'll get back within 24 hours.</p>
+            <div className="lg:w-3/5 p-6 lg:p-8 bg-white text-[#101010] relative z-10 lg:overflow-y-auto">
+              <h3 className="text-2xl font-bold text-[#101010] mb-1">Start Your Application</h3>
+              <p className="text-slate-600 text-sm mb-5">Fill in your details and we'll get back within 24 hours.</p>
               
-              <form onSubmit={handleSubmit} className="space-y-8">
+              <form onSubmit={handleSubmit} className="space-y-5">
                 {/* Personal Details */}
                 <div>
-                  <h4 className="text-xs font-bold text-[#101010] uppercase tracking-wider mb-4">Personal Details</h4>
+                  <h4 className="text-xs font-bold text-[#101010] uppercase tracking-wider mb-3">Personal Details</h4>
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-sm font-medium text-slate-700 mb-1">Full Name <span className="text-red-400">*</span></label>
@@ -285,13 +286,13 @@ export default function EligibilityPopup() {
                     <MessageSquare className="absolute left-3 top-3 h-5 w-5 text-gray-500" />
                     <textarea 
                       name="info" value={formData.info} onChange={handleChange}
-                      className="w-full pl-10 pr-4 py-2.5 bg-[#F4F1EA] rounded-xl border border-[#101010]/20 focus:ring-2 focus:ring-[#C6A15B] focus:border-transparent outline-none text-[#101010] text-sm transition-all placeholder:text-slate-400 min-h-[100px] resize-none" 
+                      className="w-full pl-10 pr-4 py-2 bg-[#F4F1EA] rounded-xl border border-[#101010]/20 focus:ring-2 focus:ring-[#C6A15B] focus:border-transparent outline-none text-[#101010] text-sm transition-all placeholder:text-slate-400 min-h-[76px] resize-none" 
                       placeholder="Tell us about your business and what you need help with..."
                     ></textarea>
                   </div>
                 </div>
 
-                <button type="submit" disabled={isSubmitting || isSuccess} className="w-full bg-gradient-to-r from-[#C6A15B] to-[#B08B45] hover:from-[#DFC285] hover:to-[#C6A15B] text-white py-4 rounded-xl font-bold text-lg mt-4 transition-all shadow-lg shadow-black/20 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed">
+                <button type="submit" disabled={isSubmitting || isSuccess} className="w-full bg-gradient-to-r from-[#C6A15B] to-[#B08B45] hover:from-[#DFC285] hover:to-[#C6A15B] text-[#101010] py-3.5 rounded-xl font-extrabold text-base mt-2 transition-all shadow-lg shadow-black/20 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed">
                   {isSubmitting ? (
                     'Submitting...'
                   ) : isSuccess ? (
