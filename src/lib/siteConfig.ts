@@ -6,7 +6,7 @@ export const siteConfig = {
     "Complete Business & Financial Advisory for Startups, MSMEs and Entrepreneurs.",
   url: "https://pinakaadvisory.com",
   email: "info@pinakaadvisory.com",
-  formSubmitEndpoint: "https://formsubmit.co/ajax/info@pinakaadvisory.com",
+  leadNotifyEndpoint: "https://healing-milestones-api.onrender.com/api/pinaka/lead-notify",
   phone: "+91 8796670959",
   phoneRaw: "918796670959",
   whatsappUrl:

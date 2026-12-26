@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, User, Mail, Phone, Building2, MessageSquare, ShieldCheck, Clock, CheckCircle, IndianRupee, FileCheck, Scale, Award } from 'lucide-react';
+import { submitPinakaLead } from '@/lib/submitLead';
 
 export default function EligibilityPopup() {
   const [isOpen, setIsOpen] = useState(false);
@@ -54,29 +55,20 @@ export default function EligibilityPopup() {
     setIsSubmitting(true);
     
     try {
-      // Send email directly in the background using FormSubmit
-      await fetch("https://formsubmit.co/ajax/info@pinakaadvisory.com", {
-        method: "POST",
-        headers: { 
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-        },
-        body: JSON.stringify({
-            _subject: `🚀 New Lead: ${formData.fullName} - Pinaka Advisory`,
-            _template: "box",
-            _captcha: "false",
-            "👤 Full Name": formData.fullName,
-            "✉️ Email": formData.email,
-            "📱 Phone Number": formData.phone,
-            "🏢 Company": formData.company || "Not Provided",
-            "🛠️ Service Required": formData.service,
-            "💰 Funding Range": formData.funding || "Not Provided",
-            "🏭 Industry": formData.industry,
-            "📍 State": formData.state,
-            "📝 Additional Information": formData.info || "None"
-        })
+      await submitPinakaLead({
+        formSource: "Application Popup",
+        fullName: formData.fullName,
+        mobile: formData.phone,
+        email: formData.email,
+        businessName: formData.company,
+        businessType: formData.industry,
+        location: formData.state,
+        serviceRequired: formData.service,
+        fundingRequirement: "",
+        requiredAmount: formData.funding,
+        message: formData.info,
       });
-      
+
       setIsSuccess(true);
       setTimeout(() => {
         closePopup();

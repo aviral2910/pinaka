@@ -3,9 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, Lock, Send, AlertCircle } from "lucide-react";
-import { addDoc, collection, getFirestore, serverTimestamp } from "firebase/firestore";
-import app from "@/lib/firebase";
 import { siteConfig } from "@/lib/siteConfig";
+import { submitPinakaLead } from "@/lib/submitLead";
 
 interface FormState {
   fullName: string;
@@ -81,67 +80,26 @@ export default function ContactForm() {
 
     setStatus("submitting");
 
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 12000);
-
     try {
-      // 1. Send structured email notification to info@pinakaadvisory.com via FormSubmit first (fast & reliable)
-      const res = await fetch(siteConfig.formSubmitEndpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        signal: controller.signal,
-        body: JSON.stringify({
-          _subject: `New Consultation Request: ${form.fullName} (${form.businessName || form.city}) — Pinaka Advisory`,
-          _template: "box",
-          _captcha: "false",
-          "Full Name": form.fullName.trim(),
-          "Mobile Number": form.mobile.trim(),
-          "Email": form.email.trim(),
-          "Business Name": form.businessName.trim(),
-          "Business Type": form.businessType,
-          "City": form.city.trim(),
-          "Service Required": form.serviceRequired,
-          "Funding Requirement": form.fundingRequirement || "Not Specified",
-          "Required Amount": form.requiredAmount || "Not Applicable",
-          "Message": form.message.trim(),
-        }),
+      await submitPinakaLead({
+        formSource: "Contact Consultation",
+        fullName: form.fullName.trim(),
+        mobile: form.mobile.trim(),
+        email: form.email.trim(),
+        businessName: form.businessName.trim(),
+        businessType: form.businessType,
+        location: form.city.trim(),
+        serviceRequired: form.serviceRequired,
+        fundingRequirement: form.fundingRequirement || "Not Specified",
+        requiredAmount: form.requiredAmount || "Not Applicable",
+        message: form.message.trim(),
+        sourcePage: "/contact",
+        website: form.website,
       });
-
-      clearTimeout(timeoutId);
-
-      if (!res.ok) {
-        throw new Error("Submission request failed");
-      }
-
-      // 2. Best-effort background Firestore lead write (non-blocking so it can never hang the UI)
-      try {
-        const db = getFirestore(app);
-        void addDoc(collection(db, "leads"), {
-          fullName: form.fullName.trim(),
-          mobile: cleanedMobile,
-          email: form.email.trim().toLowerCase(),
-          businessName: form.businessName.trim(),
-          businessType: form.businessType,
-          city: form.city.trim(),
-          serviceRequired: form.serviceRequired,
-          fundingRequirement: form.fundingRequirement || "Not Specified",
-          requiredAmount: form.requiredAmount || "Not Specified",
-          message: form.message.trim(),
-          consentGiven: true,
-          source: "pinakaadvisory.com/contact",
-          createdAt: serverTimestamp(),
-        }).catch(() => {});
-      } catch {
-        // Ignore if Firestore is not provisioned
-      }
 
       setStatus("success");
       setForm(INITIAL_STATE);
     } catch {
-      clearTimeout(timeoutId);
       setStatus("error");
       setErrorMsg(
         "We could not submit your request right now. Please try again or reach us directly on WhatsApp."

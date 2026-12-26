@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle2 } from 'lucide-react';
+import { submitPinakaLead } from '@/lib/submitLead';
 
 export default function Schemes() {
   const [formData, setFormData] = useState({
@@ -17,20 +18,14 @@ export default function Schemes() {
     e.preventDefault();
     setIsSubmitting(true);
     try {
-      await fetch("https://formsubmit.co/ajax/info@pinakaadvisory.com", {
-        method: "POST",
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify({
-          _subject: `📞 Callback Request: ${formData.businessName} - Pinaka Advisory`,
-          _template: "box",
-          _captcha: "false",
-          "🏢 Business Name": formData.businessName,
-          "📱 Contact Number": formData.contactNumber,
-          "🏷️ Business Type": formData.businessType || "Not Selected"
-        })
+      await submitPinakaLead({
+        formSource: "Scheme Callback",
+        fullName: formData.businessName,
+        mobile: formData.contactNumber,
+        businessName: formData.businessName,
+        businessType: formData.businessType || "Not Selected",
+        serviceRequired: "Government Schemes Eligibility",
+        message: "Requested eligibility callback from homepage schemes section",
       });
       setIsSuccess(true);
       setTimeout(() => {
